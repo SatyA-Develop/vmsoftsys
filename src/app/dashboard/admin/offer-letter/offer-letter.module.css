@@ -1,0 +1,260 @@
+.container {
+  padding: 2.5rem;
+  background: var(--bg-primary);
+  min-height: 100vh;
+}
+
+.header {
+  margin-bottom: 3.5rem;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.title span {
+  color: var(--primary-blue);
+}
+
+.card {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--border);
+  padding: 3rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.formGroup label {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.input {
+  padding: 1rem 1.25rem;
+  background: var(--bg-tertiary);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  font-size: 1rem;
+  transition: all 0.3s;
+  color: var(--text-primary);
+}
+
+.input:focus {
+  border-color: var(--primary-blue);
+  background: var(--bg-secondary);
+  outline: none;
+}
+
+.actions {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.actionBtn {
+  flex: 1;
+  min-width: 200px;
+  padding: 1.25rem;
+  border-radius: var(--radius-xl);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.previewBtn {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.generateBtn {
+  background: var(--gradient-brand);
+  color: white;
+  border: none;
+  box-shadow: var(--shadow-primary);
+}
+
+.actionBtn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+/* Preview Modal Styles */
+.previewModalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.previewModal {
+  background: var(--bg-primary);
+  width: 100%;
+  max-width: 900px;
+  height: 90vh;
+  border-radius: var(--radius-2xl);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+
+.previewHeader {
+  padding: 1.5rem 2rem;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.previewHeader h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.closePreview {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+}
+
+.previewContent {
+  flex: 1;
+  overflow-y: auto;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  align-items: center;
+  background: var(--bg-tertiary);
+}
+
+.a4Page {
+  background: white;
+  width: 800px;
+  min-height: 1120px;
+  padding: 60px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  color: #333;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 850px) {
+  .a4Page {
+    width: 100%;
+    min-width: unset;
+    padding: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: 1.75rem;
+  }
+  .card {
+    padding: 1.5rem;
+  }
+  .previewContent {
+    padding: 1rem;
+  }
+}
+
+/* Offer Letter Preview Template Styles */
+.offerLetterPreview {
+  background: white;
+  width: 800px;
+  margin: 0 auto;
+  padding: 50px;
+  color: #333;
+  font-family: "Times New Roman", serif;
+  line-height: 1.5;
+  border: 1px solid #ddd;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.olHeader {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 2px solid #1478b4;
+  padding-bottom: 20px;
+  margin-bottom: 30px;
+}
+
+.olServices {
+  font-size: 10px;
+  color: #1478b4;
+  text-align: right;
+  max-width: 500px;
+}
+
+.olConfidential {
+  text-align: center;
+  font-weight: bold;
+  margin: 40px 0;
+  text-decoration: underline;
+}
+
+.olDate {
+  text-align: right;
+  margin-bottom: 30px;
+}
+
+.olSection {
+  margin-bottom: 20px;
+}
+
+.olSectionTitle {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.olFooter {
+  margin-top: 50px;
+  border-top: 1px solid #ddd;
+  padding-top: 20px;
+  text-align: center;
+  font-size: 10px;
+  color: #666;
+}

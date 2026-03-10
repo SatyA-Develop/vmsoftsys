@@ -1,0 +1,219 @@
+.hero {
+  text-align: center;
+  padding: 5rem 1.5rem 3rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 900;
+  margin-bottom: 1.5rem;
+}
+
+.heroSubtitle {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.tag {
+  color: var(--primary-blue);
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+/* Perks */
+.perks {
+  padding: 3rem 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.sectionHeader h2 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 1rem;
+}
+
+.sectionHeader p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+.perksGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2.5rem;
+}
+
+.perkCard {
+  background: var(--glass);
+  padding: 3rem 2rem;
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--glass-border);
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.perkCard:hover {
+  transform: translateY(-8px);
+  border-color: var(--primary-blue);
+}
+
+.perkIcon {
+  color: var(--primary-blue);
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.perkCard h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Jobs */
+.jobs {
+  padding: 3rem 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.jobsList {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.jobCard {
+  background: var(--bg-secondary);
+  padding: 2.5rem;
+  border-radius: var(--radius-2xl);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s;
+  border: 1px solid transparent;
+}
+
+.jobCard:hover {
+  border-color: var(--primary-blue);
+  background: var(--white);
+  box-shadow: var(--shadow-xl);
+}
+
+.jobHeader {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.jobCategory {
+  background: rgba(27, 117, 186, 0.1);
+  color: var(--primary-blue);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.postedDate {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.jobInfo h3 {
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+}
+
+.jobMeta {
+  display: flex;
+  gap: 2rem;
+  color: var(--text-secondary);
+}
+
+.jobMeta span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.applyBtn {
+  background: var(--primary-blue);
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.3s;
+}
+
+.applyBtn:hover {
+  background: var(--secondary-blue);
+}
+
+/* CTA */
+.ctaBanner {
+  background: var(--gradient-brand);
+  padding: 3rem 1.5rem;
+  border-radius: var(--radius-3xl);
+  text-align: center;
+  color: white;
+  margin: 3rem 0 5rem;
+}
+
+.ctaContent h2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 1.5rem;
+}
+
+.ctaContent p {
+  font-size: 1.25rem;
+  margin-bottom: 2.5rem;
+  opacity: 0.9;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 768px) {
+  .hero,
+  .perks,
+  .jobs,
+  .ctaBanner {
+    padding: 2.5rem 1rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  .jobCard {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .jobHeader {
+    justify-content: center;
+  }
+
+  .jobMeta {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+}

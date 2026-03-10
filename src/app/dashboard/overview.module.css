@@ -1,0 +1,619 @@
+/* =====================================================
+   Dashboard Overview — Styled Sections
+   Brand palette: #1b75ba (primary-blue), #1f88c9 (secondary-blue)
+                  #f39313 (orange), #f9ae42 (yellow/highlight)
+   ===================================================== */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ---- Header / Welcome ---- */
+.header {
+  margin-bottom: 0.5rem;
+  padding: 2rem 2.5rem;
+  background: linear-gradient(135deg, #1b75ba 0%, #1f88c9 100%);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-md);
+  border: 3px solid rgba(255, 255, 255, 0.25);
+}
+
+.header h1 {
+  font-size: 2.25rem;
+  font-weight: 900;
+  margin-bottom: 0.4rem;
+  color: #ffffff;
+}
+
+.header p {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 1.5rem 1.25rem;
+  }
+  .header h1 {
+    font-size: 1.5rem;
+  }
+}
+
+/* ---- Stats Row ---- */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.statIcon {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  background: rgba(16, 185, 129, 0.15); /* Light Greenish BG */
+  color: var(--primary-green);
+  border: 2px solid rgba(16, 185, 129, 0.3);
+}
+
+.statLabel {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.statValue {
+  font-size: 2.5rem;
+  font-weight: 900;
+  font-family: var(--font-sans);
+  color: var(--white);
+}
+
+.statCard {
+  padding: 2rem;
+  border-radius: var(--radius-2xl);
+  display: flex;
+  flex-direction: column;
+  color: var(--white);
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  box-shadow: var(--shadow-md);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.statCard:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.secondaryCard {
+  background: linear-gradient(135deg, #1b75ba, #1f88c9);
+}
+
+.accentCard {
+  background: linear-gradient(135deg, #f39313, #f9ae42);
+}
+
+@media (max-width: 480px) {
+  .statCard {
+    padding: 1.25rem;
+  }
+  .statValue {
+    font-size: 1.5rem;
+  }
+}
+
+.cardFull {
+  grid-column: 1 / -1;
+}
+
+/* ---- Content Grid (activity + attendance) ---- */
+.contentGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 992px) {
+  .contentGrid {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+/* ---- Generic Card ---- */
+.card {
+  padding: 2rem;
+  border-radius: var(--radius-xl);
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 1.25rem;
+  }
+}
+
+/* ---- Analytics Card — tinted blue bg ---- */
+.analyticsCard {
+  background: linear-gradient(160deg, #eaf4fc 0%, #f5faff 100%);
+  border: 2px solid #1b75ba !important;
+}
+
+/* ---- Attendance Card — tinted orange bg ---- */
+.attendanceCard {
+  background: linear-gradient(160deg, #fff8ef 0%, #fffbf4 100%);
+  border: 2px solid #f39313 !important;
+}
+
+/* ---- Activity Card — subtle blue tint ---- */
+.activityCard {
+  background: linear-gradient(160deg, #f0f7ff 0%, #f8fbff 100%);
+  border: 2px solid #1b75ba !important;
+}
+
+/* ---- Achievements Card — warm tint ---- */
+.achievementsCard {
+  background: linear-gradient(160deg, #fffbf0 0%, #fff9ea 100%);
+  border: 2px solid #f9ae42 !important;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.cardTitle {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin: 0;
+  color: var(--primary-blue);
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: rgba(27, 117, 186, 0.7);
+  margin-top: 0.25rem;
+}
+
+.viewAllLink {
+  font-size: 0.85rem;
+  color: var(--primary-blue);
+  text-decoration: none;
+  font-weight: 800;
+  padding: 0.5rem 1rem;
+  background: rgba(27, 117, 186, 0.12);
+  border: 2px solid var(--primary-blue);
+  border-radius: var(--radius-md);
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.viewAllLink:hover {
+  background: var(--primary-blue);
+  color: var(--white);
+}
+
+/* ---- Activity List ---- */
+.activityList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.activityItem {
+  display: flex;
+  gap: 1rem;
+  position: relative;
+}
+
+.activityCircle {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary-green);
+  margin-top: 0.4rem;
+  z-index: 2;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+}
+
+.activityItem:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 15px;
+  bottom: -20px;
+  width: 2px;
+  background: rgba(27, 117, 186, 0.2);
+}
+
+.activityDetails {
+  display: flex;
+  flex-direction: column;
+}
+
+.activityText {
+  font-size: 0.95rem;
+  color: var(--primary-blue);
+}
+
+.activityTime {
+  font-size: 0.8rem;
+  color: rgba(27, 117, 186, 0.6);
+  margin-top: 0.2rem;
+}
+
+.mutedText {
+  color: rgba(27, 117, 186, 0.6);
+  margin-bottom: 1.5rem;
+}
+
+/* ---- Attendance Section ---- */
+.attendanceContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.statusText {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.online {
+  color: var(--primary-blue);
+}
+.offline {
+  color: var(--primary-orange);
+}
+
+.lastAction {
+  font-size: 0.85rem;
+  color: rgba(27, 117, 186, 0.7);
+}
+
+.attendanceDetails {
+  background: rgba(27, 117, 186, 0.05);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--primary-blue);
+}
+
+.actionGrid {
+  display: flex;
+  gap: 1rem;
+}
+
+.progressSection {
+  background: rgba(255, 255, 255, 0.5);
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(243, 147, 19, 0.2);
+}
+
+.progressHeader {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin-bottom: 0.5rem;
+}
+
+.progressBar {
+  width: 100%;
+  height: 8px;
+  background: rgba(27, 117, 186, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #1b75ba, #1f88c9);
+  transition: width 1s linear;
+}
+
+.progressTarget {
+  font-size: 0.75rem;
+  color: rgba(27, 117, 186, 0.6);
+  text-align: right;
+  font-style: italic;
+}
+
+@media (max-width: 480px) {
+  .actionGrid {
+    flex-direction: column;
+  }
+  .clockInBtn,
+  .clockOutBtn {
+    width: 100%;
+  }
+}
+
+.clockInBtn,
+.clockOutBtn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  font-weight: 800;
+  transition: all 0.2s;
+  color: var(--white);
+}
+
+.clockInBtn {
+  background: linear-gradient(135deg, #1b75ba, #1f88c9);
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 6px 20px rgba(27, 117, 186, 0.35);
+}
+
+.clockInBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(27, 117, 186, 0.45);
+}
+
+.clockOutBtn {
+  background: linear-gradient(135deg, #f39313, #f9ae42);
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 6px 20px rgba(243, 147, 19, 0.35);
+}
+
+.clockOutBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(243, 147, 19, 0.45);
+}
+
+.completedBadge {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: rgba(27, 117, 186, 0.08);
+  color: var(--primary-blue);
+  border: 2px dashed var(--primary-blue);
+  border-radius: var(--radius-lg);
+  font-weight: 700;
+}
+
+/* ---- Status Badges ---- */
+.statusBadgeRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 600;
+  color: var(--primary-blue);
+}
+
+.mark {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.greenMark {
+  background: var(--primary-blue);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+}
+.blueMark {
+  background: var(--secondary-blue);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+}
+.redMark {
+  background: var(--primary-orange);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+}
+.onlineMark {
+  background: var(--primary-blue);
+  color: var(--white);
+}
+.offlineMark {
+  background: var(--primary-orange);
+  color: var(--white);
+}
+
+/* ---- Achievements ---- */
+.achievementList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.achievementItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(249, 174, 66, 0.5);
+  transition: box-shadow 0.2s;
+}
+
+.achievementItem:hover {
+  box-shadow: 0 4px 16px rgba(243, 147, 19, 0.15);
+}
+
+.achievementIcon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(
+    135deg,
+    var(--primary-green),
+    var(--secondary-green)
+  );
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  flex-shrink: 0;
+}
+
+.achievementDetails {
+  flex: 1;
+}
+
+.achievementTitle {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.2rem;
+  color: var(--primary-blue);
+}
+
+.achievementMeta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: rgba(27, 117, 186, 0.6);
+}
+
+.achievementImage {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+/* ---- Misc ---- */
+.loading {
+  color: rgba(27, 117, 186, 0.6);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+.primaryBtn {
+  background: var(--primary-blue);
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  width: 100%;
+}
+
+/* ---- Confirmation Modal ---- */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(27, 117, 186, 0.45);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  width: 100%;
+  max-width: 420px;
+  padding: 2.5rem;
+  background: var(--white);
+  border-radius: var(--radius-2xl);
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  border: 3px solid var(--primary-blue);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.modalActions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .modalActions {
+    flex-direction: column;
+  }
+  .modal {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+  .statusBadgeRow {
+    flex-wrap: wrap;
+  }
+  .achievementItem {
+    padding: 0.75rem;
+  }
+  .cardHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .cardHeader {
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* ---- Notification toasts (inline) ---- */
+.notification {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  margin-bottom: 2rem;
+  animation: slideDown 0.3s ease-out;
+}
+
+.success {
+  background: rgba(27, 117, 186, 0.07);
+  color: var(--primary-blue);
+  border: 1px solid rgba(27, 117, 186, 0.25);
+}
+
+.error {
+  background: rgba(225, 90, 36, 0.07);
+  color: var(--accent-orange);
+  border: 1px solid rgba(225, 90, 36, 0.25);
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

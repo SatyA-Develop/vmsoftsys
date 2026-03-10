@@ -1,0 +1,304 @@
+:root {
+  /* Restrictive Brand Palette Only */
+  --primary-blue: #1b75ba;
+  --secondary-blue: #1f88c9;
+  --primary-orange: #f39313;
+  --accent-orange: #e15a24;
+  --highlight-yellow: #f9ae42;
+  --primary-green: #10b981;
+  --secondary-green: #059669;
+  --white: #ffffff;
+
+  /* Design System Mapping - CLEAN WHITE THEME */
+  --bg-primary: #ffffff;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f9ae4208; /* Ultra-subtle tint */
+
+  --primary: var(--primary-blue);
+  --primary-hover: var(--secondary-blue);
+  --secondary: var(--primary-orange);
+  --accent: var(--accent-orange);
+
+  /* Using the deep blue for text instead of black/grey - MAX CONTRAST */
+  --text-primary: #1b75ba;
+  --text-secondary: #1b75ba; /* Same as primary for max readability */
+  --text-muted: #1b75ba;
+
+  --border: #1b75ba; /* Solid border */
+  --glass: #ffffff;
+  --glass-border: #1b75ba;
+
+  --shadow-sm: 0 4px 12px rgba(27, 117, 186, 0.2);
+  --shadow-md: 0 8px 24px rgba(27, 117, 186, 0.25);
+  --shadow-lg: 0 20px 48px rgba(27, 117, 186, 0.3);
+  --shadow-primary: 0 12px 24px rgba(27, 117, 186, 0.4);
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 2rem;
+  --radius-full: 9999px;
+
+  --font-sans: "Outfit", "Inter", system-ui, -apple-system, sans-serif;
+  --nav-height: 80px;
+
+  /* Brand Gradients */
+  --gradient-brand: linear-gradient(135deg, #1b75ba, #1f88c9);
+  --gradient-accent: linear-gradient(135deg, #f39313, #e15a24);
+}
+
+/* ====================================================
+   Universal Box-Sizing — prevents any element from
+   adding padding/border on top of its declared width
+   ==================================================== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* Min-width 0 lets flex/grid children shrink below their content size */
+  min-width: 0;
+}
+
+/* ====================================================
+   Root overflow containment — single source of truth
+   ==================================================== */
+html {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Form Elements */
+input,
+textarea,
+select,
+option,
+[contenteditable="true"] {
+  font-family: inherit;
+  font-size: 1.1rem;
+  color: #111111 !important; /* Dark text for maximum contrast on white bg */
+  background-color: var(--white) !important;
+  border: 3px solid var(--primary-blue);
+  border-radius: var(--radius-md);
+  padding: 0.8rem 1.25rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+/* Specific height for standard inputs only */
+input:not([type="checkbox"]):not([type="radio"]),
+select {
+  height: 3.8rem;
+}
+
+::placeholder {
+  color: #666666 !important;
+  opacity: 1; /* Firefox fix */
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 4px rgba(27, 117, 186, 0.1);
+}
+
+/* ====================================================
+   Container — max-width guard
+   ==================================================== */
+.container {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+}
+
+/* ====================================================
+   Global element overflow guards
+   ==================================================== */
+
+/* Tables must never exceed their parent */
+table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 2.5rem;
+  border: 1px solid var(--primary-blue);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-secondary);
+  box-shadow: var(--shadow-sm);
+  border-top: 4px solid var(--primary-orange); /* Brand accent top border */
+}
+
+table th,
+table td {
+  padding: 1.2rem 1.75rem;
+  text-align: left;
+  border: 1px solid rgba(27, 117, 186, 0.12);
+}
+
+table th {
+  background: linear-gradient(
+    to right,
+    #1b75ba,
+    #1f88c9
+  ); /* Solid blue gradient */
+  color: var(--white) !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+table tr:nth-child(even) {
+  background: rgba(27, 117, 186, 0.03);
+}
+
+table tr:hover td {
+  background: rgba(243, 147, 19, 0.05); /* Orange tint on hover */
+  transition: background 0.2s ease;
+}
+
+table td:first-child {
+  font-weight: 600;
+  color: var(--primary-blue);
+}
+
+/* Scrollable table wrappers (applied via class or via section divs) */
+.tableWrapper,
+[class*="tableWrapper"],
+[class*="table-wrapper"] {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Images always scale down to fit */
+img,
+video,
+svg,
+iframe {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Pre/Code blocks scroll internally */
+pre,
+code {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.glass {
+  background: var(--white);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 2px solid var(--primary-blue);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  /* Force high contrast blue text on white surfaces regardless of global theme */
+  color: #1b75ba !important;
+}
+
+.glass * {
+  /* Ensure children of glass also inherit the blue preference if they use variables */
+  --text-primary: #1b75ba;
+  --text-secondary: #1b75ba;
+  --text-muted: rgba(27, 117, 186, 0.7);
+}
+
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    var(--primary-blue),
+    var(--secondary-blue)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-brand {
+  background: linear-gradient(
+    135deg,
+    var(--primary-orange),
+    var(--accent-orange)
+  );
+  display: flex;
+  justify-content: center;
+  color: #ffffff;
+  padding: 1.1rem 2.5rem;
+  border-radius: var(--radius-full);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 4px solid var(--white);
+  box-shadow: 0 10px 30px rgba(225, 90, 36, 0.4);
+}
+
+.btn-brand:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(225, 90, 36, 0.35);
+}
+
+/* Selection */
+::selection {
+  background: var(--highlight-yellow);
+  color: var(--primary-blue);
+}
+
+/* Swiper Pagination Styles */
+.swiper-pagination-bullet {
+  background: var(--text-muted) !important;
+  opacity: 0.5 !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: var(--primary-blue) !important;
+  opacity: 1 !important;
+  width: 24px !important;
+  border-radius: 4px !important;
+}

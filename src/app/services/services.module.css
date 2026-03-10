@@ -1,0 +1,111 @@
+.container {
+  padding-top: calc(var(--nav-height) + 50px);
+  padding-bottom: 100px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.title {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+}
+
+.servicesList {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.serviceItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 3rem;
+  border-radius: var(--radius-2xl);
+}
+
+@media (min-width: 768px) {
+  .serviceItem {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+.serviceIcon {
+  width: 80px;
+  height: 80px;
+  background: var(--primary);
+  color: white;
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.serviceIcon svg {
+  width: 40px;
+  height: 40px;
+}
+
+.serviceContent {
+  flex: 1;
+}
+
+.serviceTitle {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.serviceDesc {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.featureList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  list-style: none;
+  margin-bottom: 2.5rem;
+}
+
+.featureList li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 500;
+}
+
+.checkIcon {
+  color: var(--accent);
+}
+
+.learnMore {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--glass-border);
+  color: white;
+  padding: 0.8rem 2rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.learnMore:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+}

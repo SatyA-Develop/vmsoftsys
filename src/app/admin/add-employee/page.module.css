@@ -1,0 +1,148 @@
+.container {
+  min-height: calc(100vh - var(--nav-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  background:
+    radial-gradient(
+      circle at 10% 20%,
+      rgba(20, 120, 180, 0.05) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 90% 80%,
+      rgba(0, 140, 70, 0.05) 0%,
+      transparent 50%
+    );
+}
+
+.adminCard {
+  width: 100%;
+  max-width: 550px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  padding: 4rem;
+  border-radius: var(--radius-3xl);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.3);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.iconCircle {
+  width: 80px;
+  height: 80px;
+  background: var(--gradient-brand);
+  border-radius: 50%;
+  margin: 0 auto 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 15px 30px rgba(20, 120, 180, 0.3);
+}
+
+.header h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+}
+
+.header p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  /* gap: 2rem; */
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.inputGroup label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 1.25rem;
+  color: var(--text-muted);
+}
+
+.inputWrapper input,
+.inputWrapper select {
+  width: 100%;
+  padding: 1.125rem 1.25rem 1.125rem 3.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  color: var(--text-primary);
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+.inputWrapper input:focus,
+.inputWrapper select:focus {
+  outline: none;
+  border-color: var(--primary-blue);
+  background: rgba(20, 120, 180, 0.05);
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--accent-yellow);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 1rem;
+  background: rgba(250, 180, 70, 0.1);
+  border-radius: var(--radius-lg);
+}
+
+.alertError {
+  padding: 1rem;
+  background: rgba(185, 28, 28, 0.1);
+  border: 1px solid rgba(185, 28, 28, 0.2);
+  color: #ef4444;
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+}
+
+.successState {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.successState h2 {
+  font-size: 1.75rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.successState p {
+  color: var(--text-secondary);
+  margin-bottom: 2.5rem;
+}
+
+@media (max-width: 480px) {
+  .adminCard {
+    padding: 2.5rem 1.5rem;
+  }
+}

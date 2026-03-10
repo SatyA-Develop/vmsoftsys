@@ -1,0 +1,350 @@
+.container {
+  min-height: 100vh;
+  padding-bottom: 8rem;
+}
+
+.layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8rem 2rem 0;
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 4rem;
+}
+
+.breadcrumbs {
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.breadcrumbs a {
+  color: var(--primary-blue);
+  text-decoration: none;
+}
+
+.article {
+  padding-bottom: 4rem;
+}
+
+.header {
+  text-align: left;
+  margin-bottom: 4rem;
+}
+
+.categoryBadge {
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  background: rgba(20, 120, 180, 0.1);
+  color: var(--primary-blue);
+  border-radius: var(--radius-full);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.85rem;
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.meta {
+  display: flex;
+  gap: 2rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  flex-wrap: wrap;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.content {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-3xl);
+  padding: 4rem;
+  margin-bottom: 4rem;
+}
+
+.excerpt {
+  font-size: 1.4rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  font-weight: 700;
+  margin-bottom: 3rem;
+  font-style: italic;
+  padding-left: 2rem;
+  border-left: 4px solid var(--primary-blue);
+}
+
+.body {
+  font-size: 1.125rem;
+  line-height: 1.9;
+  color: var(--text-secondary);
+}
+
+.footer {
+  padding-top: 3rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+.share {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3rem;
+}
+
+.share span {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.shareIcons {
+  display: flex;
+  gap: 1rem;
+}
+
+.shareIcons button {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.shareIcons button:hover {
+  background: var(--primary-blue);
+  color: white;
+  border-color: var(--primary-blue);
+  transform: translateY(-3px);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--primary-blue);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.3s;
+}
+
+.backLink:hover {
+  transform: translateX(-5px);
+}
+
+.newsletterSection {
+  margin-bottom: 4rem;
+}
+
+.newsletterCard {
+  background: linear-gradient(
+    135deg,
+    var(--primary-blue) 0%,
+    var(--primary-green) 100%
+  );
+  padding: 3rem;
+  border-radius: var(--radius-3xl);
+  text-align: center;
+  color: white;
+}
+
+.newsletterCard h3 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.newsletterCard p {
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+}
+
+.newsletterCard a {
+  background: white;
+  color: var(--primary-blue);
+}
+
+/* Sidebar Styling */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.sidebarWidget {
+  padding: 2rem;
+  border-radius: var(--radius-2xl);
+}
+
+.widgetTitle {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.searchWrapper {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.searchWrapper input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-lg);
+  color: var(--text-primary);
+  outline: none;
+}
+
+.searchWrapper button {
+  width: 48px;
+  background: var(--primary-blue);
+  color: white;
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.recentList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.recentItem {
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.recentInfo h4 {
+  font-size: 1rem;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+  line-height: 1.4;
+  transition: color 0.3s;
+}
+
+.recentItem:hover h4 {
+  color: var(--primary-blue);
+}
+
+.recentInfo span {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.categoryList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.categoryItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.categoryItem:hover {
+  background: rgba(20, 120, 180, 0.1);
+  color: var(--primary-blue);
+  border-color: var(--primary-blue);
+  transform: translateX(5px);
+}
+
+.ctaWidget {
+  background: linear-gradient(
+    135deg,
+    rgba(20, 120, 180, 0.1) 0%,
+    rgba(0, 140, 70, 0.1) 100%
+  );
+  border: 1px solid var(--glass-border);
+  text-align: center;
+}
+
+.ctaIcon {
+  width: 64px;
+  height: 64px;
+  background: var(--primary-blue);
+  color: white;
+  margin: 0 auto 1.5rem;
+  border-radius: var(--radius-2xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ctaWidget h4 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+.ctaWidget p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .excerpt {
+    font-size: 1.25rem;
+    padding-left: 1.5rem;
+  }
+
+  .share {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+}

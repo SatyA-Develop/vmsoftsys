@@ -1,0 +1,127 @@
+.formContainer {
+  background: var(--white);
+  padding: 3rem;
+  border-radius: var(--radius-3xl);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--border-light);
+  width: 100%;
+}
+
+.formContainer h3 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 2.5rem;
+  font-size: 0.95rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.formGroup {
+  width: 100%;
+}
+
+.formInput,
+.formSelect,
+.formTextarea {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+.formInput:focus,
+.formSelect:focus,
+.formTextarea:focus {
+  outline: none;
+  border-color: var(--primary-blue);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(27, 117, 186, 0.1);
+}
+
+.submitBtn {
+  width: 100%;
+  padding: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--primary-blue);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.submitBtn:hover {
+  background: #156da8;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(27, 117, 186, 0.2);
+}
+
+.compact {
+  padding: 2rem;
+  box-shadow: none;
+  border-color: var(--border-light);
+  background: var(--white);
+}
+
+.compact h3 {
+  color: var(--primary-blue);
+  text-align: left;
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.compact .formInput,
+.compact .formSelect,
+.compact .formTextarea {
+  background: #f4f7fa;
+  border-color: #e2e8f0;
+  color: var(--text-primary);
+}
+
+.compact .formInput::placeholder,
+.compact .formTextarea::placeholder {
+  color: var(--text-muted);
+}
+
+.compact .formGrid {
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+  .compact {
+    padding: 1rem;
+    border-radius: 20px;
+  }
+}

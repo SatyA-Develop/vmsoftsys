@@ -1,0 +1,274 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.backBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-primary);
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.backBtn:hover {
+  color: var(--primary-blue);
+  transform: translateX(-4px);
+}
+
+.filters {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.filters select {
+  background: var(--white);
+  border: 2px solid var(--border);
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+}
+
+.exportBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--gradient-brand);
+  padding: 0.6rem 1.25rem;
+  border-radius: 10px;
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(27, 117, 186, 0.2);
+}
+
+.title {
+  font-size: 2.2rem;
+  font-weight: 850;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-weight: 600;
+  margin: 0;
+}
+
+.tableWrapper {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  background: var(--primary-blue);
+  color: white;
+  text-align: left;
+  padding: 1.25rem 1.5rem;
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.table td {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+.empRow {
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.empRow:hover {
+  background: rgba(27, 117, 186, 0.03);
+}
+
+.activeRow {
+  background: rgba(27, 117, 186, 0.05);
+}
+
+.empInfo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  background: var(--gradient-brand);
+  color: white;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1rem;
+}
+
+.empMeta {
+  display: flex;
+  flex-direction: column;
+}
+
+.empName {
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.empId {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.centerText {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.expandIcon {
+  color: var(--text-muted);
+}
+
+.detailCell {
+  padding: 0 !important;
+  background: #f8fafc;
+}
+
+.detailWrapper {
+  padding: 2rem;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.detailTitle {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--primary-blue);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.detailTable {
+  width: 100%;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  border-collapse: collapse;
+  overflow: hidden;
+}
+
+.detailTable th {
+  background: #f1f5f9;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+.detailTable td {
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.detailTable tr:last-child td {
+  border-bottom: none;
+}
+
+.absentRow {
+  background: rgba(239, 68, 68, 0.02);
+}
+
+.statusBadge {
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.FullDay {
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+}
+
+.HalfDay {
+  background: rgba(245, 158, 11, 0.1);
+  color: #d97706;
+}
+
+.Absent {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+}
+
+.note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.legend {
+  background: white;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.legendItem strong {
+  color: var(--primary-blue);
+}

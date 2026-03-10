@@ -1,0 +1,720 @@
+.container {
+  min-height: 100vh;
+}
+
+/* Sections */
+.sectionTitle {
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 5rem;
+  color: var(--primary-blue);
+  letter-spacing: -2px;
+}
+
+/* Hero Section - New Dynamic Style */
+.heroSection {
+  position: relative;
+  width: 100%;
+  height: 60vh;
+  min-height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 4rem;
+}
+
+.heroBackground {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(27, 117, 186, 0.9) 0%,
+    rgba(31, 136, 201, 0.7) 100%
+  );
+  z-index: 2;
+}
+
+.heroBackground img {
+  transform: scale(1.1);
+  animation: slowZoom 20s infinite alternate ease-in-out;
+}
+
+@keyframes slowZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+.heroContent {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  color: white;
+  padding: 0 2rem;
+  max-width: 900px;
+}
+
+.heroContent h1 {
+  font-size: clamp(3.5rem, 12vw, 7.5rem);
+  font-weight: 1000;
+  margin-bottom: 2rem;
+  line-height: 0.95;
+  text-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  letter-spacing: -4px;
+  text-transform: uppercase;
+}
+
+.heroSubtitle {
+  font-size: 1.4rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.tag {
+  color: var(--highlight-yellow);
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+/* Story */
+.story {
+  padding: 4rem 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .story,
+  .missionVision,
+  .history,
+  .team,
+  .testimonials,
+  .faq,
+  .pillars,
+  .careerPreview,
+  .finalCta {
+    padding: 2.5rem 1rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+}
+
+.storyContent {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+
+.storyText h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 2rem;
+}
+
+.storyText p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.storyImage {
+  position: relative;
+}
+
+.mainImg,
+.ceoImg {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-3xl);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+  border: 8px solid var(--white);
+}
+
+.ceoSubtitle {
+  color: var(--primary-orange);
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.experienceCard {
+  position: absolute;
+  bottom: -40px;
+  right: -40px;
+  background: linear-gradient(
+    135deg,
+    var(--primary-orange),
+    var(--accent-orange)
+  );
+  color: var(--white) !important;
+  padding: 3rem;
+  border-radius: var(--radius-2xl);
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(225, 90, 36, 0.4);
+  border: 4px solid var(--white);
+  z-index: 5;
+}
+
+@media (max-width: 1024px) {
+  .experienceCard {
+    position: relative;
+    bottom: 0;
+    right: 0;
+    margin-top: 2rem;
+  }
+}
+
+.experienceCard * {
+  color: white !important;
+}
+
+.experienceCard span {
+  font-size: 4rem;
+  font-weight: 900;
+  display: block;
+}
+
+/* Mission Vision */
+.missionVision {
+  padding: 4rem 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3rem;
+}
+
+.mvCard {
+  background: var(--white);
+  padding: 4rem 3rem;
+  border-radius: var(--radius-3xl);
+  border: 1px solid var(--glass-border);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: var(--shadow-lg);
+  transition: all 0.3s ease;
+}
+
+.mvCard:hover {
+  transform: translateY(-10px);
+  border-color: var(--primary-blue);
+}
+
+.mvIcon {
+  width: 100px;
+  height: 100px;
+  background: rgba(27, 117, 186, 0.1);
+  color: var(--primary-blue);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+  transition: all 0.3s ease;
+}
+
+.mvCard:hover .mvIcon {
+  background: var(--primary-blue);
+  color: var(--white);
+}
+
+.mvCard h3 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+}
+
+/* Career Preview */
+.careerPreview {
+  padding: 4rem 1.5rem;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-3xl);
+  margin: 4rem 0;
+}
+
+.careerContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+
+.careerText h2 {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 900;
+  margin-bottom: 2rem;
+  line-height: 1.2;
+}
+
+.careerText p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 2.5rem;
+}
+
+.careerStats {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.cStat {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--primary-blue);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.cStat span {
+  color: var(--text-primary);
+}
+
+.careerImage {
+  position: relative;
+}
+
+/* Reason Settings */
+.reasonBanner {
+  padding: 6rem 1.5rem;
+  background: linear-gradient(
+    135deg,
+    var(--primary-blue, #1f88c9),
+    var(--secondary-blue, #1478b4)
+  );
+  color: white;
+  text-align: center;
+  margin: 5rem 0;
+  box-shadow: 0 25px 50px -12px rgba(31, 136, 201, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.reasonTitle {
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  font-weight: 900;
+  margin-bottom: 5rem;
+  color: white;
+  letter-spacing: -1px;
+  position: relative;
+  z-index: 2;
+}
+
+.reasonGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 4rem;
+  max-width: 1250px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.reasonCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2.5rem 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-2xl, 24px);
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+}
+
+.reasonCard:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.reasonIcon {
+  margin-bottom: 2rem;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 90px;
+  height: 90px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.4s ease;
+}
+
+.reasonCard:hover .reasonIcon {
+  transform: scale(1.1) rotate(5deg);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.reasonCard h4 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 1.25rem;
+  color: white;
+  letter-spacing: 0.5px;
+}
+
+.reasonCard p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+/* History */
+.history {
+  padding: 4rem 1.5rem;
+  background: rgba(27, 117, 186, 0.03);
+}
+
+.timeline {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.timeItem {
+  display: flex;
+  position: relative;
+  padding-bottom: 4rem;
+}
+
+.timeLine {
+  position: absolute;
+  left: 30px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--glass-border);
+}
+
+.timePoint {
+  width: 62px;
+  height: 62px;
+  background: var(--primary-blue);
+  border-radius: 50%;
+  border: 8px solid var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.timeContent {
+  padding-left: 3rem;
+}
+
+.timeContent h4 {
+  font-size: 1.5rem;
+  color: var(--primary-blue);
+  margin-bottom: 0.5rem;
+}
+
+/* Team */
+.team {
+  padding: 5rem 1.5rem;
+  background: var(--bg-tertiary);
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 6rem;
+}
+
+.teamGrid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3rem;
+}
+
+.teamCard {
+  background: var(--white);
+  padding: 4rem 2.5rem;
+  border-radius: 40px;
+  border: 1px solid rgba(27, 117, 186, 0.1);
+  text-align: center;
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 15px 45px rgba(27, 117, 186, 0.05);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.teamCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    var(--primary-blue),
+    var(--secondary-blue)
+  );
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  z-index: 1;
+}
+
+.teamCard:hover {
+  transform: translateY(-20px);
+  box-shadow: 0 30px 70px rgba(27, 117, 186, 0.15);
+}
+
+.teamCard:hover * {
+  color: white !important;
+  position: relative;
+  z-index: 2;
+}
+
+.teamCard:hover::before {
+  opacity: 1;
+}
+
+.teamImg {
+  width: 180px;
+  height: 180px;
+  background: var(--gradient-brand);
+  border-radius: 50%;
+  margin: 0 auto 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  font-weight: 900;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  border: 8px solid var(--white);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  transition: all 0.6s ease;
+  z-index: 2;
+}
+
+.teamCard:hover .teamImg {
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.teamCard h3 {
+  font-size: 1.8rem;
+  font-weight: 900;
+  margin-bottom: 0.75rem;
+  color: var(--primary-blue);
+  z-index: 2;
+}
+
+.teamRole {
+  color: var(--primary-orange);
+  font-weight: 800;
+  display: block;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  z-index: 2;
+}
+
+.teamCard p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  text-align: center;
+  margin: 0;
+  z-index: 2;
+}
+
+/* Testimonials */
+.testimonials {
+  padding: 4rem 1.5rem;
+}
+
+.testimonialScroll {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.testimonialCard {
+  background: var(--glass);
+  padding: 3rem;
+  border-radius: var(--radius-3xl);
+  border: 1px solid var(--glass-border);
+}
+
+.stars {
+  color: #ffb400;
+  margin-bottom: 1.5rem;
+}
+
+.testimonialCard p {
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+/* FAQ */
+.faq {
+  padding: 4rem 1.5rem;
+  background: rgba(27, 117, 186, 0.03);
+}
+
+.faqList {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.faqBox {
+  background: var(--glass);
+  padding: 2.5rem;
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--glass-border);
+}
+
+.faqBox h3 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: var(--primary-blue);
+}
+
+/* Final CTA */
+.finalCta {
+  padding: 5rem 1.5rem;
+  background: var(--white);
+  text-align: center;
+}
+
+.ctaCard {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ctaCard h2 {
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  font-weight: 900;
+  margin-bottom: 1.5rem;
+  color: var(--primary-blue);
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+
+.ctaCard p {
+  font-size: 1.3rem;
+  margin-bottom: 3.5rem;
+  color: var(--text-muted);
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .storyContent,
+  .missionVision,
+  .testimonialScroll,
+  .careerContent {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .storyContent,
+  .careerContent {
+    text-align: center;
+  }
+
+  .careerText {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroSection {
+    height: 40vh;
+    min-height: 300px;
+  }
+
+  .hero {
+    padding: 4rem 1rem 2rem !important;
+  }
+
+  .sectionTitle {
+    margin-bottom: 2.5rem;
+  }
+
+  .missionVision,
+  .testimonialScroll,
+  .teamGrid,
+  .pillarGrid,
+  .careerStats {
+    grid-template-columns: 1fr !important;
+    justify-items: center !important;
+    width: 100% !important;
+    gap: 2rem !important;
+  }
+
+  .mvCard,
+  .testimonialCard,
+  .teamCard,
+  .pillarItem {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 2.5rem 1.5rem;
+    margin: 0 auto !important;
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+}

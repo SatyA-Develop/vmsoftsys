@@ -1,0 +1,55 @@
+# dependencies
+node_modules/
+
+# next.js build output
+.next/
+out/
+
+# env files
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# system files
+.DS_Store
+Thumbs.db
+
+# project-specific logs/temp files
+*.log
+build_output.txt
+test.json
+users.txt
+
+# potential sensitive/leftover scripts
+brute_results.log
+brute_results_utf8.log
+brute_smtp.php
+check_admins.php
+check_paths.php
+check_smtp_db.php
+get_email.php
+list_users.php
+list_users_log.php
+seed_projects.php
+smtp_debug.log
+smtp_error.log
+test_smtp.php
+user_list.log
+
+# wordpress core folders (common to exclude if managing app separately)
+wp-admin/
+wp-content/
+wp-includes/
+# but if they are part of the same repo, we could include them
+# given the path is c:\xampp\htdocs\vmsoftsys\vmsoftosys, these are probably here for a reasons
+# I'll comment them out for now so they ARE included unless user wants otherwise
+# # wp-admin/
+# # wp-content/
+# # wp-includes/

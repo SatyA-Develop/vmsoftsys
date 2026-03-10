@@ -1,0 +1,259 @@
+.container {
+  min-height: calc(100vh - var(--nav-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(27, 117, 186, 0.05) 0%,
+    transparent 70%
+  );
+}
+
+.loginCard {
+  width: 100%;
+  max-width: 520px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 2.5rem 2rem;
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.3s ease;
+}
+
+.loginCard:hover {
+  transform: translateY(-5px);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.logo {
+  display: block;
+  margin: 0 auto 2rem;
+  filter: drop-shadow(0 4px 12px rgba(27, 117, 186, 0.15));
+}
+
+.header h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.2;
+}
+
+.header p {
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0.25rem;
+}
+
+.inputGroup label {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-left: 0.25rem;
+}
+
+.forgot {
+  font-size: 0.85rem;
+  color: var(--primary-blue);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.forgot:hover {
+  color: var(--primary-orange);
+  text-decoration: underline;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
+.remember input {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--primary-blue);
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.icon {
+  position: absolute;
+  left: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inputWrapper input {
+  width: 100% !important;
+  padding-left: 3.5rem !important;
+}
+
+.form button[type="submit"] {
+  width: 100%;
+  justify-content: center;
+  margin-top: 1rem;
+  padding: 1.125rem;
+  background: var(--gradient-brand);
+  color: var(--white);
+  border-radius: var(--radius-xl);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  box-shadow: var(--shadow-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.3s ease;
+}
+
+.form button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(27, 117, 186, 0.4);
+}
+
+.form button[type="submit"]:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.footer a {
+  color: var(--primary-blue);
+  font-weight: 800;
+  text-decoration: none;
+  margin-left: 0.25rem;
+}
+
+.footer a:hover {
+  color: var(--primary-orange);
+}
+
+.error {
+  background: rgba(225, 90, 36, 0.05);
+  color: var(--accent-orange);
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid rgba(225, 90, 36, 0.2);
+}
+
+/* Responsive History */
+@media (max-width: 768px) {
+  .container {
+    padding: 2.5rem 1rem !important;
+  }
+
+  .loginCard {
+    padding: 2.5rem 1.5rem;
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-md);
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .header h1 {
+    font-size: 1.85rem;
+  }
+
+  .header p {
+    font-size: 0.95rem;
+  }
+}
+
+.roleGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 480px) {
+  .roleGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.successState {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
