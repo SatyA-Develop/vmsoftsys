@@ -46,8 +46,10 @@
       "team": "Manage Team",
       "projects": "Manage Projects",
       "task-history": "Task History",
-      "attendance_summary": "Attendance Summary"
+      "attendance_summary": "Attendance Summary",
+      "kyc": "KYC Verification"
     },
+    "kyc": "KYC Details",
     "overview_page": {
       "hello": "Hello",
       "welcome": "Welcome back",

@@ -54,13 +54,30 @@ export default function BlogDetailClient({ params }: { params: { slug: string } 
             content: sanitizeContent(wpPost.content.rendered),
             author: wpPost._embedded?.author?.[0]?.name || 'VM SoftSys',
             date: new Date(wpPost.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-            category: wpPost._embedded?.['wp:term']?.[0]?.[0]?.name || 'Technology',
+            category: decodeHTML(wpPost._embedded?.['wp:term']?.[0]?.[0]?.name || 'Technology'),
             readTime: '5 min read',
             image: wpPost._embedded?.['wp:featuredmedia']?.[0]?.source_url || assetUrl('/images/blog-placeholder.jpg'),
           });
+        } else {
+          // 2. Try static fallback
+          const staticPost = blogPosts.find(p => p.slug === slug);
+          if (staticPost) {
+            setPost({
+              ...staticPost,
+              image: staticPost.image || assetUrl('/images/blog-placeholder.jpg'),
+            });
+          }
         }
       } catch (err: any) {
         console.error(`Failed to fetch wp post by slug "${slug}":`, err.message);
+        // Try static fallback on error too
+        const staticPost = blogPosts.find(p => p.slug === slug);
+        if (staticPost) {
+          setPost({
+            ...staticPost,
+            image: staticPost.image || assetUrl('/images/blog-placeholder.jpg'),
+          });
+        }
       } finally {
         setLoading(false);
       }

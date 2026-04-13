@@ -69,43 +69,6 @@ const menuItems = [
     icon: <LuCreditCard size={20} />,
   },
 
-  // Contributor / Admin Features
-  {
-    name: "Manage Blog",
-    translationKey: "dashboard.admin.blog", // Note: I should update en.json if needed, or use blog
-    href: "/dashboard/content/blog",
-    icon: <LuFileText size={20} />,
-    contributorOnly: true,
-  },
-  {
-    name: "Manage Categories",
-    translationKey: "dashboard.admin.categories",
-    href: "/dashboard/content/categories",
-    icon: <LuFolderPlus size={20} />,
-    contributorOnly: true,
-  },
-  {
-    name: "Manage Services",
-    translationKey: "dashboard.admin.services",
-    href: "/dashboard/content/services",
-    icon: <LuBriefcase size={20} />,
-    contributorOnly: true,
-  },
-  {
-    name: "Manage Team",
-    translationKey: "dashboard.admin.team",
-    href: "/dashboard/content/team",
-    icon: <LuUsers size={20} />,
-    contributorOnly: true,
-  },
-  {
-    name: "Manage Projects",
-    translationKey: "dashboard.admin.projects",
-    href: "/dashboard/content/projects",
-    icon: <LuFolderKanban size={20} />,
-    contributorOnly: true,
-  },
-
   // Admin / HR Management
   {
     name: "Admin Overview",
@@ -208,19 +171,20 @@ const menuItems = [
     adminOnly: true,
   },
 
-  {
-    name: "Offer Letters",
-    translationKey: "dashboard.admin.offers",
-    href: "/dashboard/admin/offer-letter",
-    icon: <LuFileText size={20} />,
-    adminOnly: true,
-    hrAllowed: true,
-  },
+
   {
     name: "Job Openings",
     translationKey: "dashboard.admin.jobs",
     href: "/dashboard/admin/jobs",
     icon: <LuBriefcase size={20} />,
+    adminOnly: true,
+    hrAllowed: true,
+  },
+  {
+    name: "KYC Verification",
+    translationKey: "dashboard.admin.kyc",
+    href: "/dashboard/admin/kyc",
+    icon: <LuUserCheck size={20} />,
     adminOnly: true,
     hrAllowed: true,
   },
@@ -237,6 +201,12 @@ const menuItems = [
     translationKey: "dashboard.profile",
     href: "/dashboard/employee/profile?id=1",
     icon: <LuCircleUser size={20} />,
+  },
+  {
+    name: "KYC Details",
+    translationKey: "dashboard.kyc",
+    href: "/dashboard/kyc",
+    icon: <LuCreditCard size={20} />,
   },
   {
     name: "Settings",

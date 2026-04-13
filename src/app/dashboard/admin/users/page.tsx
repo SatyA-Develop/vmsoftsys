@@ -162,7 +162,9 @@ export default function UserManagement() {
     try {
       const userStr = localStorage.getItem('user');
       const adminUser = userStr ? JSON.parse(userStr) : null;
-      await manageUser('delete', { id: userId, reassign: 1 }, adminUser?.token);
+      // Use current admin's ID for reassign to avoid "Invalid user ID" errors if ID 1 doesn't exist
+      const reassignId = adminUser?.id || 1;
+      await manageUser('delete', { id: userId, reassign: reassignId }, adminUser?.token);
       showToast('success', 'User deleted successfully');
       fetchUsers();
     } catch (error: any) {

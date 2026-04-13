@@ -34,6 +34,9 @@ export default function LoginPage() {
         localStorage.setItem('user', JSON.stringify(userWithToken));
         localStorage.setItem('token', data.token);
         
+        // Dispatch custom event to notify UserProvider immediately
+        window.dispatchEvent(new Event('userUpdate'));
+        
         if (data.user.reset_required) {
           router.push('/change-password');
           return;

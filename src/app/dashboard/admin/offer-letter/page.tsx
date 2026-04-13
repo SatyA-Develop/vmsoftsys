@@ -48,9 +48,9 @@ export default function OfferLetterAdmin() {
 
     const footer = `
       <div style="margin-top: 50px; border-top: 1px solid #1f88c9; padding-top: 20px;">
-        <h3 style="color: #1f88c9; margin: 0; font-family: sans-serif;">VM SOFTSYS LLP</h3>
+        <h3 style="color: #1f88c9; margin: 0; font-family: sans-serif;">VM Softsys LLP</h3>
         <p style="font-size: 10px; margin: 5px 0; font-family: sans-serif;">55/2, 2nd Floor, Chick Bazar Road, Off Queens Rd, Tasker Town, Bengaluru - 560051</p>
-        <p style="font-size: 10px; margin: 5px 0; font-family: sans-serif;">www.vmsoftsys.com | contact@vmsoftsys.com | +91 99642 55005</p>
+        <p style="font-size: 10px; margin: 5px 0; font-family: sans-serif;">www.VM Softsys.com | contact@vmsoftsys.com | +91 99642 55005</p>
       </div>
     `;
 

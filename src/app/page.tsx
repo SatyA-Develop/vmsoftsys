@@ -2,9 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { getJobs, getPosts, getServices } from '@/lib/wordpress';
+import { getJobs, getPosts, getServices, getClientLogos } from '@/lib/wordpress';
 import ProjectForm from '@/components/forms/ProjectForm';
-import { LuMail, LuPhone, LuMapPin, LuArrowRight, LuStar, LuQuote, LuSettings } from 'react-icons/lu';
+import { LuMail, LuPhone, LuArrowRight, LuQuote, LuSettings, LuLoader } from 'react-icons/lu';
+import * as Icons from 'react-icons/lu';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination } from 'swiper/modules';
 import 'swiper/css';
@@ -18,10 +19,19 @@ import styles from './page.module.css';
 
 // Local decodeHTML removed, using shared utility from @/lib/dom-utils
 
+const DynamicIcon = ({ name, size = 48 }: { name: string; size?: number }) => {
+  const iconKey = `Lu${name}`;
+  const IconComponent = (Icons as any)[iconKey];
+  if (!IconComponent) return <LuSettings size={size} />;
+  return <IconComponent size={size} />;
+};
+
 
 export default function Home() {
   const [dynamicBlogs, setDynamicBlogs] = useState<any[]>([]);
   const [dynamicServices, setDynamicServices] = useState<any[]>([]);
+  const [dynamicClients, setDynamicClients] = useState<any[]>([]);
+  const [servicesLoading, setServicesLoading] = useState(true);
 
   const stats = [
     { value: '5000+', label: 'Keyword Ranking' },
@@ -30,8 +40,12 @@ export default function Home() {
     { value: '25+', label: 'Happy Clients' },
   ];
 
-  const clients = [
-    { name: 'Apollo Hospitals', logo: '/assets/Apollo-logos.png', type: 'wide' },
+  const clients = dynamicClients.length > 0 ? dynamicClients : [
+    { name: 'HCG Mysore', logo: 'http://localhost/vmsoftsys/wp-content/uploads/2026/03/MYSORE.png' },
+    { name: 'HCG Bangalore', logo: 'http://localhost/vmsoftsys/wp-content/uploads/2026/03/BANGALORE.png' },
+    { name: 'HCG Lucknow', logo: 'http://localhost/vmsoftsys/wp-content/uploads/2026/03/LUCKNOW.png' },
+    { name: 'HCG Hyderabad', logo: 'http://localhost/vmsoftsys/wp-content/uploads/2026/03/HYDERABAD.png' },
+    { name: 'HCG Indore', logo: 'http://localhost/vmsoftsys/wp-content/uploads/2026/03/INDORE.png' },
     { name: 'NU Hospitals', logo: '/assets/client-logo/nu-logo.webp' },
     { name: 'HCG', logo: '/assets/client-logo/HCG-Logo.webp' },
     { name: 'CNC', logo: '/assets/client-logo/cnc-logo.webp' },
@@ -40,8 +54,7 @@ export default function Home() {
     { name: 'Peps', logo: '/assets/client-logo/peps-logo.webp' },
   ];
 
-  const wideLogos = clients.filter(c => c.type === 'wide');
-  const gridLogos = clients.filter(c => c.type !== 'wide');
+  const gridLogos = clients;
 
   const fallbackBlogs = [
     {
@@ -77,15 +90,18 @@ export default function Home() {
         }
 
         if (Array.isArray(wpServices) && wpServices.length > 0) {
-          setDynamicServices(wpServices.slice(0, 4).map((s: any) => ({
-            title: decodeHTML(s.title.rendered),
-            desc: getCleanExcerpt(s.excerpt?.rendered || '', 80),
-            icon: s.acf?.icon || 'Settings',
-            link: `/services/${s.slug}`,
-            slug: s.slug
-          })));
+          setDynamicServices(wpServices.map((s: any) => {
+            const staticMatch = hardcodedServices.find(h => h.slug === s.slug);
+            return {
+              title: decodeHTML(s.title.rendered),
+              desc: getCleanExcerpt(s.excerpt?.rendered || '', 80),
+              icon: staticMatch?.icon || s.acf?.icon || 'Settings',
+              link: `/services/${s.slug}`,
+              slug: s.slug
+            };
+          }));
         } else {
-          setDynamicServices(hardcodedServices.slice(0, 4).map(s => ({
+          setDynamicServices(hardcodedServices.map(s => ({
             ...s,
             title: decodeHTML(s.title),
             desc: decodeHTML(s.desc)
@@ -94,18 +110,58 @@ export default function Home() {
       } catch (err) {
         console.error('Failed to fetch data for homepage:', err);
         setDynamicServices(hardcodedServices.slice(0, 4));
+      } finally {
+        setServicesLoading(false);
       }
     };
+
+    const fetchClients = async () => {
+      try {
+        const clientsData = await getClientLogos();
+        if (clientsData && clientsData.length > 0) {
+          setDynamicClients(clientsData.map((l: any) => ({
+            name: decodeHTML(l.title?.rendered || 'Client'),
+            logo: l.featured_image_url || l._embedded?.['wp:featuredmedia']?.[0]?.source_url || assetUrl('/logo.png')
+          })));
+        }
+      } catch (err) {
+        console.error('Failed to fetch client logos:', err);
+      }
+    };
+
     fetchLatestData();
+    fetchClients();
   }, []);
 
-  const displayServices = dynamicServices.length > 0 ? dynamicServices : hardcodedServices.slice(0, 4);
+  const displayServices = dynamicServices;
+
+  const [selectedLogoIndex, setSelectedLogoIndex] = useState<number | null>(null);
+
+  const openLightbox = (index: number) => {
+    setSelectedLogoIndex(index);
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeLightbox = () => {
+    setSelectedLogoIndex(null);
+    document.body.style.overflow = 'auto';
+  };
+
+  const nextLogo = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setSelectedLogoIndex((prev) => (prev !== null ? (prev + 1) % gridLogos.length : null));
+  };
+
+  const prevLogo = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setSelectedLogoIndex((prev) => (prev !== null ? (prev - 1 + gridLogos.length) % gridLogos.length : null));
+  };
 
   return (
     <>
       <SEO 
         title="Home"
-        description="Transform your business with VM SoftSys - Premium web development, mobile apps, and digital marketing services."
+        description="Transform your business with VM Softsys - Premium web development, mobile apps, and digital marketing services."
       />
       
       <HeroSlider />
@@ -131,37 +187,36 @@ export default function Home() {
             <h2 className={styles.sectionTitle}>Our Trusted Clients</h2>
           </div>
           
-          <div className={styles.wideLogosContainer}>
-            {wideLogos.map((c, i) => (
-              <div key={i} className={styles.wideLogo}>
-                <img src={assetUrl(c.logo)} alt={c.name} />
+          <div className={styles.clientGrid}>
+            {gridLogos.map((c, i) => (
+              <div 
+                key={i} 
+                className={styles.clientCard}
+                onClick={() => openLightbox(i)}
+              >
+                <img src={assetUrl(c.logo)} alt={c.name} className={styles.clientImage} />
               </div>
             ))}
           </div>
 
-          <div className={styles.clientsCarousel}>
-            <Swiper
-              modules={[Autoplay]}
-              spaceBetween={50}
-              slidesPerView={2}
-              breakpoints={{
-                640: { slidesPerView: 3 },
-                768: { slidesPerView: 4 },
-                1024: { slidesPerView: 5 },
-              }}
-              loop={true}
-              autoplay={{ delay: 2500, disableOnInteraction: false }}
-              className="clients-swiper"
-            >
-              {gridLogos.map((c, i) => (
-                <SwiperSlide key={i}>
-                  <div className={styles.clientLogo}>
-                    <img src={assetUrl(c.logo)} alt={c.name} />
-                  </div>
-                </SwiperSlide>
-              ))}
-            </Swiper>
-          </div>
+          {/* Lightbox Carousel */}
+          {selectedLogoIndex !== null && (
+            <div className={styles.lightbox} onClick={closeLightbox}>
+              <button className={styles.closeBtn} onClick={closeLightbox}>&times;</button>
+              <button className={styles.navBtnPrev} onClick={prevLogo}>&#10094;</button>
+              
+              <div className={styles.lightboxContent} onClick={(e) => e.stopPropagation()}>
+                <img 
+                  src={assetUrl(gridLogos[selectedLogoIndex].logo)} 
+                  alt={gridLogos[selectedLogoIndex].name} 
+                  className={styles.lightboxImage}
+                />
+                <p className={styles.lightboxTitle}>{gridLogos[selectedLogoIndex].name}</p>
+              </div>
+
+              <button className={styles.navBtnNext} onClick={nextLogo}>&#10095;</button>
+            </div>
+          )}
         </section>
 
         {/* Services Section */}
@@ -170,21 +225,45 @@ export default function Home() {
             <span className={styles.tag}>Expertise</span>
             <h2 className={styles.sectionTitle}>Our Services</h2>
           </div>
-          <div className={styles.serviceGrid}>
-            {displayServices.map((s: any, i: number) => (
-              <Link href={s.link || `/services/${s.slug}`} key={i} className={styles.serviceCard} prefetch={false}>
-                <div className={styles.serviceIcon}>
-                  {typeof s.icon === 'string' && s.icon.startsWith('/') ? (
-                    <img src={assetUrl(s.icon)} alt={s.title} width={64} height={64} />
-                  ) : (
-                    <LuSettings size={48} />
-                  )}
-                </div>
-                <h3>{s.title}</h3>
-                <p>{s.desc}</p>
-              </Link>
-            ))}
-          </div>
+          {servicesLoading ? (
+            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '4rem 0', color: 'var(--primary-blue)' }}>
+              <LuLoader size={40} className="animate-spin" />
+            </div>
+          ) : (
+            <div className={styles.serviceCarouselWrapper}>
+              <Swiper
+                modules={[Autoplay, Pagination]}
+                spaceBetween={20}
+                slidesPerView={1}
+                breakpoints={{
+                  640: { slidesPerView: 2 },
+                  1024: { slidesPerView: 3 },
+                  1280: { slidesPerView: 4 }
+                }}
+                autoplay={{ delay: 3500, disableOnInteraction: false }}
+                pagination={{ clickable: true }}
+                className={styles.serviceSwiper}
+              >
+                {displayServices.map((s: any, i: number) => (
+                  <SwiperSlide key={i} style={{ height: 'auto' }}>
+                    <Link href={s.link || `/services/${s.slug}`} className={styles.serviceCard} prefetch={false} style={{ display: 'flex', flexDirection: 'column', height: '100%', marginBottom: '3rem', flex: 1 }}>
+                      <div className={styles.serviceIcon}>
+                        {typeof s.icon === 'string' && s.icon.startsWith('/') ? (
+                          <img src={assetUrl(s.icon)} alt={s.title} width={64} height={64} />
+                        ) : typeof s.icon === 'string' ? (
+                          <DynamicIcon name={s.icon} size={48} />
+                        ) : (
+                          s.icon
+                        )}
+                      </div>
+                      <h3>{s.title}</h3>
+                      <p>{s.desc}</p>
+                    </Link>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            </div>
+          )}
           <div className={styles.viewAllWrapper}>
              <Link href="/services" className="btn-brand" prefetch={false}>View All Services</Link>
           </div>
@@ -214,7 +293,7 @@ export default function Home() {
               <p>
                 Our SEO techniques are built on the foundations of quality content, technical excellence, and white-hat practices. We understand Google's ever-evolving algorithms and optimize your presence to ensure sustainable Organic growth. From Mobile-first indexing to Core Web Vitals, we cover it all.
               </p>
-              <Link href="/services/seo" className="btn-brandSecondary" prefetch={false}>SEO Solutions</Link>
+              <Link href="/services/seo-agency-in-bangalore" className={styles['btn-brandSecondary']} prefetch={false}>SEO Solutions</Link>
             </div>
             <div className={styles.bannerImage}>
               <img src={assetUrl("/assets/why-google-love.jpeg")} alt="Google Love" />
@@ -279,11 +358,11 @@ export default function Home() {
         <section className={styles.ctaSection}>
           <div className={styles.ctaGrid}>
             <div className={styles.ctaText}>
-              <span className={styles.tag} style={{ color: 'rgba(255,255,255,0.7)' }}>Why Choose Us</span>
+              <span className={styles.tag} style={{ color: 'rgba(255,255,255,0.7)' }}>Strategic Growth</span>
               <h2>Why Choose VM Softsys</h2>
               <h4>Persistent, Productive – Making Every Conversation Count</h4>
               <p>
-                The world of technology is changing fast – And it’s changing you! The transition from traditional marketing techniques to Digital Marketing at a phenomenal pace is taking the world by a new surprise, every moment, every day. It’s imperative to keep pace with this rapid change and hence promoting your organization and its products or promoting your services, to reach the potential customer, at the speed of light, so to say! is the immediate need. We at VMSoftsys are just waiting for an opportunity to help you do just that, gracefully and effectively.
+                The world of technology is changing fast – And it’s changing you! The transition from traditional marketing techniques to Digital Marketing at a phenomenal pace is taking the world by a new surprise, every moment, every day. It’s imperative to keep pace with this rapid change and hence promoting your organization and its products or promoting your services, to reach the potential customer, at the speed of light, so to say! is the immediate need. We at VM Softsys are just waiting for an opportunity to help you do just that, gracefully and effectively.
               </p>
             </div>
             <div className={styles.ctaFormContainer}>

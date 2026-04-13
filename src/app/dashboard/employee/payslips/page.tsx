@@ -82,8 +82,8 @@ export default function EmployeePayslips() {
         <div style="display: flex; align-items: center; gap: 15px;">
            <img src="${assetUrl('/vmsoftsys/logo.png')}" style="height: 60px;" onerror="this.src='https://vmssoftsys.com/wp-content/uploads/2023/07/logo.png'" />
            <div>
-              <h1 style="margin: 0; color: #1f88c9; font-size: 24px;">VM SOFTSYS LLP</h1>
-              <p style="margin: 0; font-size: 12px; color: #4d4d4d;">55/2, 2nd Floor, Chick Bazar Road, Tasker Town, Bengaluru - 560051</p>
+              <h1 style="margin: 0; color: #1f88c9; font-size: 24px;">VM Softsys LLP</h1>
+              <p style="margin: 0; font-size: 12px; color: #4d4d4d;">#75, Sirimudi Complex, Basaveshwar Nagar, Bengaluru</p>
            </div>
         </div>
         <div style="text-align: right;">
@@ -96,7 +96,7 @@ export default function EmployeePayslips() {
          <div>
             <p style="margin: 5px 0;"><strong>Employee Name:</strong> ${user?.name || 'N/A'}</p>
             <p style="margin: 5px 0;"><strong>Employee ID:</strong> ${user?.employee_id || 'N/A'}</p>
-            <p style="margin: 5px 0;"><strong>Designation:</strong> ${user?.job_profile || 'Staff'}</p>
+            <p style="margin: 5px 0;"><strong>Designation:</strong> ${user?.job_title || user?.job_profile || 'N/A'}</p>
          </div>
          <div>
             <p style="margin: 5px 0;"><strong>Email:</strong> ${user?.email || 'N/A'}</p>

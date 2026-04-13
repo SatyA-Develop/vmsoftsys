@@ -29,6 +29,7 @@ export default function AdminTasks() {
   const [employees, setEmployees] = useState<any[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [newTaskTitle, setNewTaskTitle] = useState('');
+  const [newTaskDescription, setNewTaskDescription] = useState('');
   const [selectedAssignees, setSelectedAssignees] = useState<string[]>([]);
   const [deadline, setDeadline] = useState('');
   const [refreshTrigger, setRefreshTrigger] = useState(0);
@@ -79,6 +80,7 @@ export default function AdminTasks() {
 
       await manageTask('create', {
         title: newTaskTitle,
+        description: newTaskDescription,
         status: 'publish',
         task_status: 'Pending',
         phase: 'Requirement Analysis',
@@ -88,6 +90,7 @@ export default function AdminTasks() {
       }, token);
       
       setNewTaskTitle('');
+      setNewTaskDescription('');
       setSelectedAssignees([]);
       setDeadline('');
       setIsModalOpen(false);
@@ -232,6 +235,14 @@ export default function AdminTasks() {
                 required 
                 value={newTaskTitle}
                 onChange={(e) => setNewTaskTitle(e.target.value)}
+              />
+              
+              <textarea 
+                placeholder="Task Description (Optional)" 
+                className={styles.input} 
+                style={{ minHeight: '80px', resize: 'vertical' }}
+                value={newTaskDescription}
+                onChange={(e) => setNewTaskDescription(e.target.value)}
               />
 
               <div style={{display: 'flex', flexDirection: 'column', gap: '0.5rem'}}>

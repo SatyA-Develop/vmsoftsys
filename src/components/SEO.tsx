@@ -12,16 +12,16 @@ interface SEOProps {
 }
 
 export default function SEO({
-  title = 'VM SoftSys - Digital Marketing & SEO Agency in Bangalore',
-  description = 'Transform your business with VM SoftSys - Top-rated Digital Marketing Agency in Bangalore specializing in SEO, SEM, SMM, Web Design, and Branding. Boost your rankings and grow your ROI.',
-  keywords = 'digital marketing agency bangalore, SEO services bangalore, search engine optimization, SEM, SMM, web design bangalore, content marketing, PPC services, branding agency, VM SoftSys',
+  title = 'VM Softsys - Digital Marketing & SEO Agency in Bangalore',
+  description = 'Transform your business with VM Softsys - Top-rated Digital Marketing Agency in Bangalore specializing in SEO, SEM, SMM, Web Design, and Branding. Boost your rankings and grow your ROI.',
+  keywords = 'digital marketing agency bangalore, SEO services bangalore, search engine optimization, SEM, SMM, web design bangalore, content marketing, PPC services, branding agency, VM Softsys',
   ogImage = '/og-image.jpg',
   ogType = 'website',
   canonical,
   noindex = false,
 }: SEOProps) {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://digitalmarketingbengaluru.co.in/vmsoftsys';
-  const fullTitle = title.includes('VM SoftSys') ? title : `${title} | VM SoftSys`;
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost/vmsoftsys';
+  const fullTitle = title.includes('VM Softsys') ? title : `${title} | VM Softsys`;
   const canonicalUrl = canonical || siteUrl;
 
   return (
@@ -31,7 +31,7 @@ export default function SEO({
       <meta name="title" content={fullTitle} />
       <meta name="description" content={description} />
       <meta name="keywords" content={keywords} />
-      <meta name="author" content="VM SoftSys" />
+      <meta name="author" content="VM Softsys" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <meta httpEquiv="Content-Type" content="text/html; charset=utf-8" />
       <meta name="language" content="English" />
@@ -47,7 +47,7 @@ export default function SEO({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`} />
-      <meta property="og:site_name" content="VM SoftSys" />
+      <meta property="og:site_name" content="VM Softsys" />
       <meta property="og:locale" content="en_US" />
       
       {/* Twitter */}
@@ -56,7 +56,7 @@ export default function SEO({
       <meta property="twitter:title" content={fullTitle} />
       <meta property="twitter:description" content={description} />
       <meta property="twitter:image" content={ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`} />
-      <meta name="twitter:creator" content="@vmsoftsys" />
+      <meta name="twitter:creator" content="@VM Softsys" />
       
       {/* Additional Meta Tags */}
       <meta name="theme-color" content="#1976D2" />
@@ -76,7 +76,7 @@ export default function SEO({
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'Organization',
-            name: 'VM SoftSys',
+            name: 'VM Softsys',
             url: siteUrl,
             logo: `${siteUrl}/logo.png`,
             description: description,

@@ -33,14 +33,17 @@ export default function ServicesPage() {
       try {
         const wpServices = await getServices();
         if (wpServices && wpServices.length > 0) {
-          const formatted = wpServices.map((s: any) => ({
-            id: s.id,
-            title: decodeHTML(s.title.rendered),
-            slug: s.slug,
-            shortDesc: getCleanExcerpt(s.excerpt?.rendered || '', 120),
-            icon: s.acf?.icon || 'Settings', // Fallback icon
-            features: s.acf?.features || []
-          }));
+          const formatted = wpServices.map((s: any) => {
+            const staticMatch = hardcodedServices.find((h) => h.slug === s.slug);
+            return {
+              id: s.id,
+              title: decodeHTML(s.title.rendered),
+              slug: s.slug,
+              shortDesc: getCleanExcerpt(s.excerpt?.rendered || '', 120),
+              icon: staticMatch?.icon || s.acf?.icon || 'Settings',
+              features: s.acf?.features || []
+            };
+          });
           setServices(formatted);
         } else {
           // Fallback to static if no WP services
@@ -98,7 +101,7 @@ export default function ServicesPage() {
         {/* Services Grid */}
         <section className={styles.services}>
           {loading ? (
-            <div className={styles.loadingState}>
+            <div style={{width:'100%', display:'flex', justifyContent:'center', alignItems:'center',flexDirection:'column', columnGap:'10px'}} className={styles.loadingState}>
               <LuLoader size={40} className="animate-spin" />
               <p>Discovering our solutions...</p>
             </div>

@@ -146,65 +146,146 @@
   text-align: center;
 }
 
-.clientsCarousel {
+.clientGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
   max-width: 1200px;
-  margin: 7rem auto 0; /* Increased top margin from 4rem to 7rem */
-  padding: 0 1rem;
+  margin: 2rem auto 0;
 }
 
-.clientsCarousel :global(.swiper-slide) {
+.clientCard {
+  background: white;
+  border: 1px solid rgba(27, 117, 186, 0.1);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  aspect-ratio: 16/10;
+  cursor: zoom-in;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
 }
 
-.clientLogo {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.clientCard:hover {
+  transform: translateY(-5px) scale(1.02);
+  border-color: var(--primary-blue);
+  box-shadow: 0 15px 30px rgba(27, 117, 186, 0.1);
 }
 
-.clientLogo img {
-  max-width: 140px;
-  height: auto;
+.clientImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   filter: grayscale(1);
   opacity: 0.6;
   transition: all 0.4s ease;
 }
 
-.clientLogo img:hover {
+.clientCard:hover .clientImage {
   filter: grayscale(0);
   opacity: 1;
-  transform: scale(1.1);
 }
 
-.wideLogosContainer {
-  margin-top: 4rem;
+/* Lightbox Styles */
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(12px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lightboxContent {
+  position: relative;
+  max-width: 90%;
+  max-height: 80%;
   display: flex;
   flex-direction: column;
-  gap: 3rem;
-  width: 100%;
+  align-items: center;
+  animation: zoomIn 0.4s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.wideLogo {
+@keyframes zoomIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.lightboxImage {
+  max-width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  background: white;
+  padding: 3rem;
+  border-radius: var(--radius-2xl);
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+}
+
+.lightboxTitle {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  color: white;
+  font-size: 3rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 10000;
+  transition: transform 0.3s ease;
+}
+
+.closeBtn:hover {
+  transform: rotate(90deg) scale(1.2);
+}
+
+.navBtnPrev, .navBtnNext {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-size: 1.5rem;
   display: flex;
+  align-items: center;
   justify-content: center;
-  width: 100%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10000;
 }
 
-.wideLogo img {
-  max-width: 800px;
-  width: 100%;
-  height: auto;
-  filter: grayscale(1);
-  opacity: 0.7;
-  transition: all 0.4s ease;
+.navBtnPrev:hover, .navBtnNext:hover {
+  background: var(--primary-blue);
+  border-color: var(--primary-blue);
 }
 
-.wideLogo img:hover {
-  filter: grayscale(0);
-  opacity: 1;
-}
+.navBtnPrev { left: 4rem; }
+.navBtnNext { right: 4rem; }
 
 /* Services Section */
 .servicesSection {
@@ -235,15 +316,32 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  overflow: hidden;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
 }
 
 .serviceCard:hover {
   transform: translateY(-10px);
   border-color: var(--primary-blue);
   box-shadow: var(--shadow-md);
+}
+
+.serviceCarouselWrapper {
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.serviceSwiper {
+  padding-bottom: 3.5rem !important;
+  height: 100%;
+}
+
+.serviceSwiper :global(.swiper-wrapper) {
+  display: flex !important;
+}
+
+.serviceSwiper :global(.swiper-slide) {
+  height: auto !important;
+  display: flex !important;
 }
 
 .serviceIcon {
@@ -564,6 +662,7 @@
   border: 1px solid var(--glass-border);
   overflow: hidden;
   transition: all 0.3s;
+  overflow-wrap: break-word;
 }
 
 .blogCard:hover {

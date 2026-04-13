@@ -302,37 +302,63 @@
   position: relative;
 }
 
-/* Reason Settings */
+/* Reason of Our Success Redesign */
 .reasonBanner {
-  padding: 6rem 1.5rem;
-  background: linear-gradient(
-    135deg,
-    var(--primary-blue, #1f88c9),
-    var(--secondary-blue, #1478b4)
-  );
+  padding: 10rem 1.5rem;
+  background-color: #0c121e;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(31, 136, 201, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(246, 167, 75, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(31, 136, 201, 0.15) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(246, 167, 75, 0.1) 0px, transparent 50%);
   color: white;
   text-align: center;
-  margin: 5rem 0;
-  box-shadow: 0 25px 50px -12px rgba(31, 136, 201, 0.25);
+  margin: 6rem 0;
   position: relative;
   overflow: hidden;
+  border-radius: var(--radius-3xl, 32px);
+  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.4);
+}
+
+.reasonBanner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
 }
 
 .reasonTitle {
-  font-size: clamp(2.5rem, 6vw, 3.5rem);
-  font-weight: 900;
-  margin-bottom: 5rem;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 1000;
+  margin-bottom: 6rem;
   color: white;
-  letter-spacing: -1px;
+  letter-spacing: -2px;
   position: relative;
   z-index: 2;
+  text-transform: uppercase;
+}
+
+.reasonTitle::after {
+  content: "";
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: var(--primary-orange, #f6a74b);
+  border-radius: 2px;
 }
 
 .reasonGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 4rem;
-  max-width: 1250px;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 3rem;
+  max-width: 1300px;
   margin: 0 auto;
   position: relative;
   z-index: 2;
@@ -343,54 +369,71 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 2.5rem 2rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius-2xl, 24px);
-  backdrop-filter: blur(10px);
-  transition: all 0.4s ease;
+  padding: 4rem 2.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 40px;
+  backdrop-filter: blur(12px);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  height: 100%;
 }
 
 .reasonCard:hover {
-  transform: translateY(-10px);
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.3);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+  transform: translateY(-15px) scale(1.02);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(31, 136, 201, 0.4);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(31, 136, 201, 0.2);
 }
 
 .reasonIcon {
-  margin-bottom: 2rem;
-  color: white;
+  margin-bottom: 2.5rem;
+  color: var(--primary-blue, #1f88c9);
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 90px;
-  height: 90px;
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  transition: all 0.4s ease;
+  width: 100px;
+  height: 100px;
+  background: rgba(31, 136, 201, 0.1);
+  border-radius: 30px;
+  border: 1px solid rgba(31, 136, 201, 0.2);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: inset 0 0 20px rgba(31, 136, 201, 0.1);
 }
 
 .reasonCard:hover .reasonIcon {
-  transform: scale(1.1) rotate(5deg);
-  background: rgba(255, 255, 255, 0.25);
+  transform: rotateY(360deg) scale(1.1);
+  background: var(--primary-blue, #1f88c9);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 10px 25px rgba(31, 136, 201, 0.4);
 }
 
 .reasonCard h4 {
-  font-size: 1.5rem;
+  font-size: 1.8rem;
   font-weight: 800;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
   color: white;
-  letter-spacing: 0.5px;
+  letter-spacing: -0.5px;
 }
 
 .reasonCard p {
-  font-size: 1.1rem;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.8);
   margin: 0;
 }
+
+@media (max-width: 768px) {
+  .reasonBanner {
+    padding: 6rem 1rem;
+    margin: 4rem 0;
+    border-radius: 0;
+  }
+}
+
 
 /* History */
 .history {
@@ -456,7 +499,7 @@
   margin-bottom: 6rem;
 }
 
-.teamGrid {
+.expertGrid {
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
@@ -464,22 +507,23 @@
   gap: 3rem;
 }
 
-.teamCard {
+.expertCard {
   background: var(--white);
   padding: 4rem 2.5rem;
   border-radius: 40px;
   border: 1px solid rgba(27, 117, 186, 0.1);
   text-align: center;
-  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 15px 45px rgba(27, 117, 186, 0.05);
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   overflow: hidden;
+  opacity: 1 !important; /* ABSOLUTE FORCE */
+  visibility: visible !important;
 }
 
-.teamCard::before {
+.expertCard::before {
   content: "";
   position: absolute;
   top: 0;
@@ -496,22 +540,22 @@
   z-index: 1;
 }
 
-.teamCard:hover {
+.expertCard:hover {
   transform: translateY(-20px);
   box-shadow: 0 30px 70px rgba(27, 117, 186, 0.15);
 }
 
-.teamCard:hover * {
+.expertCard:hover * {
   color: white !important;
   position: relative;
   z-index: 2;
 }
 
-.teamCard:hover::before {
+.expertCard:hover::before {
   opacity: 1;
 }
 
-.teamImg {
+.expertImg {
   width: 180px;
   height: 180px;
   background: var(--gradient-brand);
@@ -531,12 +575,12 @@
   z-index: 2;
 }
 
-.teamCard:hover .teamImg {
+.expertCard:hover .expertImg {
   border-color: rgba(255, 255, 255, 0.3);
   transform: scale(1.1);
 }
 
-.teamCard h3 {
+.expertCard h3 {
   font-size: 1.8rem;
   font-weight: 900;
   margin-bottom: 0.75rem;
@@ -544,7 +588,7 @@
   z-index: 2;
 }
 
-.teamRole {
+.expertRole {
   color: var(--primary-orange);
   font-weight: 800;
   display: block;
@@ -555,7 +599,7 @@
   z-index: 2;
 }
 
-.teamCard p {
+.expertCard p {
   font-size: 1.05rem;
   line-height: 1.8;
   color: var(--text-secondary);

@@ -50,12 +50,12 @@ export default function ForgotPasswordPage() {
 
   return (
     <>
-      <SEO title="Forgot Password - VM SoftSys" />
+      <SEO title="Forgot Password - VM Softsys" />
       <div className={styles.container}>
         <div className={styles.loginCard}>
           <div className={styles.header}>
             <Link href="/">
-              <Image src={assetUrl("/logo.png")} alt="VM SoftSys" width={180} height={50} className={styles.logo} />
+              <Image src={assetUrl("/logo.png")} alt="VM Softsys" width={180} height={50} className={styles.logo} />
             </Link>
             {!submitted ? (
               <>

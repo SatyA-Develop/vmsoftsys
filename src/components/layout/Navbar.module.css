@@ -26,6 +26,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
   box-sizing: border-box;
 }
 
@@ -59,6 +60,7 @@
   display: none;
   align-items: center;
   gap: 0.75rem;
+  margin-left: auto;
 }
 
 @media (min-width: 1024px) {
@@ -269,6 +271,7 @@
   display: flex;
   align-items: center;
   gap: 1.25rem;
+  flex-shrink: 0;
 }
 
 @media (max-width: 768px) {

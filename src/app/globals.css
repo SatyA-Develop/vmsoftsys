@@ -62,6 +62,14 @@
   min-width: 0;
 }
 
+p, h1, h2, h3, h4, h5, h6, span, a, li, blockquote, td, th {
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  word-wrap: break-word !important;
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+}
+
 /* ====================================================
    Root overflow containment — single source of truth
    ==================================================== */
@@ -81,6 +89,9 @@ body {
   transition:
     background-color 0.4s ease,
     color 0.4s ease;
+  /* Prevent content from leaking out of containers — use normal so words are NOT split */
+  overflow-wrap: normal;
+  word-wrap: normal;
 }
 
 a {
@@ -228,7 +239,6 @@ code {
   max-width: 100%;
   overflow-x: auto;
   white-space: pre-wrap;
-  word-break: break-word;
 }
 
 .glass {

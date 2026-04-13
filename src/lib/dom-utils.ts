@@ -6,7 +6,8 @@ export const decodeHTML = (html: string): string => {
   if (typeof document !== "undefined") {
     try {
       const doc = new DOMParser().parseFromString(html, "text/html");
-      return doc.documentElement.textContent || html;
+      const text = doc.documentElement.textContent || html;
+      return text.replace(/\u00A0/g, " ");
     } catch (e) {
       // Fall through to regex
     }
@@ -14,6 +15,7 @@ export const decodeHTML = (html: string): string => {
   // Server-side fallback using regex for common entities
   return html
     .replace(/&amp;/g, "&")
+    .replace(/&#038;/g, "&") // Common WordPress entity
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')

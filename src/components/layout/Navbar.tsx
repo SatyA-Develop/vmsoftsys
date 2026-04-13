@@ -92,41 +92,61 @@ export default function Navbar() {
       }
     };
     fetchNavbarServices();
-  }, []);
+  }, [pathname]); // Refresh on navigation to keep it live
 
   const servicesList = dynamicServicesData.length > 0 ? dynamicServicesData : hardcodedServices;
+
+  // Categorization logic
+  const devKeywords = ['web', 'design', 'ui/ux', 'development', 'software', 'app', 'mobile'];
+  const marketingKeywords = ['marketing', 'seo', 'ppc', 'content', 'social', 'advertising', 'branding'];
+  const growthKeywords = ['optimization', 'link', 'rate', 'conversion', 'analytics', 'strategy'];
+
+  const categorizedIds = new Set();
+  
+  const devServices = servicesList.filter(s => {
+    const t = s.title.toLowerCase();
+    const match = devKeywords.some(k => t.includes(k));
+    if (match) categorizedIds.add(s.slug);
+    return match;
+  });
+
+  const marketingServices = servicesList.filter(s => {
+    const t = s.title.toLowerCase();
+    const match = marketingKeywords.some(k => t.includes(k)) && !categorizedIds.has(s.slug);
+    if (match) categorizedIds.add(s.slug);
+    return match;
+  });
+
+  const growthServices = servicesList.filter(s => {
+    const t = s.title.toLowerCase();
+    const match = growthKeywords.some(k => t.includes(k)) && !categorizedIds.has(s.slug);
+    if (match) categorizedIds.add(s.slug);
+    return match;
+  });
+
+  const otherServices = servicesList.filter(s => !categorizedIds.has(s.slug));
 
   // Group services for mega menu
   const megaMenuData = [
     {
       category: 'Development & Design',
       icon: <DynamicIcon name="Code" />,
-      items: servicesList
-        .filter((s: any) => {
-          const t = s.title.toLowerCase();
-          return t.includes('web') || t.includes('design') || t.includes('ui/ux') || t.includes('development');
-        })
-        .map((s: any) => ({ name: s.title, href: s.link || `/services/${s.slug}` }))
+      items: devServices.map((s: any) => ({ name: s.title, href: s.link || `/services/${s.slug}` }))
     },
     {
       category: 'Marketing & Strategy',
       icon: <DynamicIcon name="TrendingUp" />,
-      items: servicesList
-        .filter((s: any) => {
-          const t = s.title.toLowerCase();
-          return t.includes('marketing') || t.includes('seo') || t.includes('ppc') || t.includes('content') || t.includes('social');
-        })
-        .map((s: any) => ({ name: s.title, href: s.link || `/services/${s.slug}` }))
+      items: marketingServices.map((s: any) => ({ name: s.title, href: s.link || `/services/${s.slug}` }))
     },
     {
       category: 'Optimization & Growth',
       icon: <DynamicIcon name="Search" />,
-      items: servicesList
-        .filter((s: any) => {
-          const t = s.title.toLowerCase();
-          return t.includes('optimization') || t.includes('link') || t.includes('rate');
-        })
-        .map((s: any) => ({ name: s.title, href: s.link || `/services/${s.slug}` }))
+      items: growthServices.map((s: any) => ({ name: s.title, href: s.link || `/services/${s.slug}` }))
+    },
+    {
+      category: 'Our Solutions',
+      icon: <DynamicIcon name="Grid" />,
+      items: otherServices.map((s: any) => ({ name: s.title, href: s.link || `/services/${s.slug}` }))
     }
   ].filter(cat => cat.items.length > 0);
 
@@ -269,7 +289,7 @@ export default function Navbar() {
 
 
           {/* Login/Portal Button */}
-          {user ? (
+          {/* {user ? (
             <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
               <Link 
                 href="/dashboard" 
@@ -288,7 +308,7 @@ export default function Navbar() {
               <Icons.FiUser size={18} />
               <span>{t('nav.portal')}</span>
             </Link>
-          )}
+          )} */}
 
           {/* Mobile Toggle */}
           <button className={styles.mobileToggle} onClick={() => setIsOpen(!isOpen)} style={{ zIndex: 1001 }}>
@@ -407,7 +427,7 @@ export default function Navbar() {
                 ))}
               </div>
               
-              <div className={styles.mobileFooter}>
+              {/* <div className={styles.mobileFooter}>
                 {user ? (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', width: '100%' }}>
                     <Link 
@@ -432,7 +452,7 @@ export default function Navbar() {
                     <span>{t('nav.portal')}</span>
                   </Link>
                 )}
-              </div>
+              </div> */}
             </motion.div>
           </>
         )}

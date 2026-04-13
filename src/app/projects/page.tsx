@@ -28,12 +28,14 @@ export default function ProjectsPage() {
 
         const formattedWp = Array.isArray(wpProjects) ? wpProjects.map((p: any) => ({
           id: p.id,
-          title: p.title.rendered,
+          title: decodeHTML(p.title.rendered),
           slug: p.slug,
-          short_description: stripTags(p.excerpt?.rendered || '').substring(0, 150),
+          short_description: decodeHTML(p.acf?.short_description || stripTags(p.excerpt?.rendered || '').substring(0, 150)),
           featured_image_url: p._embedded?.['wp:featuredmedia']?.[0]?.source_url || '',
-          category: p._embedded?.['wp:term']?.[0]?.[0]?.name || 'Portfolio',
-          year: new Date(p.date).getFullYear().toString()
+          category: decodeHTML(p.acf?.category || p._embedded?.['wp:term']?.[0]?.[0]?.name || 'Portfolio'),
+          year: p.acf?.year || new Date(p.date).getFullYear().toString(),
+          technology_used: decodeHTML(p.acf?.technology_used || ''),
+          time_taken: p.acf?.time_taken || ''
         })) : [];
 
         const combined = [...(Array.isArray(jsonProjects) ? jsonProjects : []), ...formattedWp];

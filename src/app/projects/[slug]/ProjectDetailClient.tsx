@@ -16,6 +16,7 @@ import {
   LuLoader
 } from 'react-icons/lu';
 import { getProjectsJson, getProjectBySlug } from '@/lib/wordpress';
+import { projects as staticProjects } from '@/data/projects';
 import SEO from '@/components/SEO';
 import { assetUrl } from '@/lib/paths';
 import { decodeHTML, stripTags } from '@/lib/dom-utils';
@@ -33,38 +34,59 @@ export default function ProjectDetailClient({ slug }: { slug: string }) {
     async function fetchProject() {
       try {
         setLoading(true);
-        // 1. Try JSON storage first (contains extra metadata like challenge/solution)
+        // 1. Try standard WordPress Project CPT first (Live data)
+        const wpProject = await getProjectBySlug(slug);
         const allJsonProjects = await getProjectsJson();
-        const jsonFound = Array.isArray(allJsonProjects) ? allJsonProjects.find((p: any) => p.slug === slug) : null;
         
-        if (jsonFound) {
-          setProject(jsonFound);
-          setOtherProjects(allJsonProjects.filter((p: any) => p.slug !== slug).slice(0, 5));
-        } else {
-          // 2. Try standard WordPress Project CPT if not in JSON
-          const wpProject = await getProjectBySlug(slug);
-          if (wpProject) {
-            // Map standard WP post to our Project format
-            setProject({
-              id: wpProject.id,
-              title: wpProject.title.rendered,
-              slug: wpProject.slug,
-              short_description: stripTags(wpProject.excerpt?.rendered || '').substring(0, 160),
-              featured_image_url: wpProject._embedded?.['wp:featuredmedia']?.[0]?.source_url || '',
-              category: wpProject._embedded?.['wp:term']?.[0]?.[0]?.name || 'Portfolio',
-              year: new Date(wpProject.date).getFullYear().toString(),
-              client: 'Collaborative Project',
-              challenge: wpProject.content.rendered, // Use main content as challenge/main body
-              solution: null,
-              key_results: null,
-              technology_used: null
-            });
-          } else {
-            setNotFoundState(true);
-          }
+        if (wpProject) {
+          // Map standard WP post to our Project format
+          const mapped = {
+            id: wpProject.id,
+            title: wpProject.title.rendered,
+            slug: wpProject.slug,
+            short_description: wpProject.acf?.short_description || stripTags(wpProject.excerpt?.rendered || '').substring(0, 160),
+            featured_image_url: wpProject._embedded?.['wp:featuredmedia']?.[0]?.source_url || '',
+            category: wpProject.acf?.category || wpProject._embedded?.['wp:term']?.[0]?.[0]?.name || 'Portfolio',
+            year: wpProject.acf?.year || new Date(wpProject.date).getFullYear().toString(),
+            client: wpProject.acf?.client || 'Collaborative Project',
+            challenge: wpProject.content.rendered, 
+            solution: wpProject.acf?.solution || null,
+            key_results: wpProject.acf?.key_results || null,
+            technology_used: wpProject.acf?.technology_used || null,
+            website_url: wpProject.acf?.website_url || null,
+            time_taken: wpProject.acf?.time_taken || null
+          };
+
+          // If JSON has extra data, merge it (like specific design tweaks)
+          const jsonMatch = Array.isArray(allJsonProjects) ? allJsonProjects.find((p: any) => p.slug === slug) : null;
+          setProject(jsonMatch ? { ...jsonMatch, ...mapped } : mapped);
           
           if (Array.isArray(allJsonProjects)) {
-            setOtherProjects(allJsonProjects.slice(0, 5));
+            setOtherProjects(allJsonProjects.filter((p: any) => p.slug !== slug).slice(0, 5));
+          }
+        } else {
+          // 2. Try Local Static Data (fallback for offline/dev)
+          const staticMatch = staticProjects.find((p: any) => p.slug === slug);
+          
+          if (staticMatch) {
+            const mapped = {
+              ...staticMatch,
+              short_description: staticMatch.shortDesc,
+              featured_image_url: staticMatch.image,
+              key_results: Object.values(staticMatch.results).join(', '),
+              technology_used: staticMatch.technologies.join(', ')
+            };
+            setProject(mapped);
+            setOtherProjects(staticProjects.filter((p: any) => p.slug !== slug).slice(0, 5));
+          } else {
+            // 3. Fallback to JSON storage if not in CPT or static
+            const jsonFound = Array.isArray(allJsonProjects) ? allJsonProjects.find((p: any) => p.slug === slug) : null;
+            if (jsonFound) {
+              setProject(jsonFound);
+              setOtherProjects(allJsonProjects.filter((p: any) => p.slug !== slug).slice(0, 5));
+            } else {
+              setNotFoundState(true);
+            }
           }
         }
       } catch (error) {

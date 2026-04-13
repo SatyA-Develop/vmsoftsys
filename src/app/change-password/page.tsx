@@ -58,7 +58,7 @@ export default function ChangePasswordPage() {
 
   return (
     <>
-      <SEO title="Update Password - VM SoftSys" />
+      <SEO title="Update Password - VM Softsys" />
       <div className={styles.container}>
         <motion.div 
           initial={{ opacity: 0, y: 20 }}

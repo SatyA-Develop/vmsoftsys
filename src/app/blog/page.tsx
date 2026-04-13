@@ -29,7 +29,7 @@ export default function BlogPage() {
             content: p.content.rendered,
             author: p._embedded?.author?.[0]?.name || 'VM SoftSys',
             date: new Date(p.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-            category: p._embedded?.['wp:term']?.[0]?.[0]?.name || 'Technology',
+            category: decodeHTML(p._embedded?.['wp:term']?.[0]?.[0]?.name || 'Technology'),
             readTime: '5 min read',
             image: p._embedded?.['wp:featuredmedia']?.[0]?.source_url || assetUrl('/images/blog-placeholder.jpg'),
           }));

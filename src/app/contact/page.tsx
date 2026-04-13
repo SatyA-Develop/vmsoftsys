@@ -56,7 +56,7 @@ export default function ContactPage() {
     <>
       <SEO 
         title="Contact Us"
-        description="Get in touch with VM SoftSys. We're here to help with your digital transformation journey."
+        description="Get in touch with VM Softsys. We're here to help with your digital transformation journey."
       />
 
       <div className={styles.container}>
@@ -102,7 +102,7 @@ export default function ContactPage() {
             </div>
             <h3>Call Us</h3>
             <p><a href="tel:+919019543005" style={{color: 'inherit', textDecoration: 'none'}}>+91 90195 43005</a></p>
-            <p className={styles.subtext}>Mon-Fri 9am-6pm IST</p>
+            <p className={styles.subtext}>Mon-Fri 10:00am-6:30pm IST</p>
           </div>
 
           <div className={styles.infoCard}>
@@ -128,8 +128,7 @@ export default function ContactPage() {
               <LuClock size={28} />
             </div>
             <h3>Working Hours</h3>
-            <p>Mon - Fri: 9:00 AM - 6:00 PM</p>
-            <p className={styles.subtext}>Sat: 10:00 AM - 2:00 PM</p>
+            <p>Mon - Fri: 10:00 AM - 6:30 PM</p>
           </div>
         </section>
 

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { LuUsers, LuUserPlus, LuSave, LuSearch, LuDollarSign, LuBriefcase, LuHash, LuMail } from 'react-icons/lu';
+import { LuUsers, LuUserPlus, LuSave, LuSearch, LuIndianRupee, LuBriefcase, LuHash, LuMail } from 'react-icons/lu';
 import { getUsers, updateUser, getApprovals, approveRequest, rejectRequest } from '@/lib/wordpress';
 import { useToast } from '@/components/ui/Toast';
 import styles from './hr.module.css';
@@ -150,12 +150,12 @@ export default function AdminHR() {
                   />
                 </div>
                 <div className={styles.inputGroup}>
-                  <label><LuDollarSign size={16} /> Monthly Compensation</label>
+                  <label><LuIndianRupee size={16} /> Monthly Compensation (INR)</label>
                   <input 
                     type="text" 
                     value={selectedEmp.compensation || ''} 
                     onChange={(e) => setSelectedEmp({...selectedEmp, compensation: e.target.value})}
-                    placeholder="E.g. $5000"
+                    placeholder="E.g. 45000"
                   />
                 </div>
                 <div className={styles.inputGroup}>

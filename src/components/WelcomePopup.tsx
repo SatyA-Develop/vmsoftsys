@@ -94,7 +94,7 @@ export default function WelcomePopup() {
               >
                 <LuSparkles size={40} />
               </motion.div>
-              <h2 className={styles.title}>Welcome to VM SoftSys!</h2>
+              <h2 className={styles.title}>Welcome to VM Softsys!</h2>
               <p className={styles.subtitle}>Leading Digital Marketing Agency in Bangalore</p>
             </div>
 

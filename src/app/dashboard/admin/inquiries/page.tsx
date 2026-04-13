@@ -4,8 +4,8 @@ import { useState, useEffect } from 'react';
 import { LuMail, LuPhone, LuCalendar, LuMessageSquare, LuDownload, LuTrash2, LuSearch, LuCircleCheck } from 'react-icons/lu';
 import { useToast } from '@/components/ui/Toast';
 import PageLoader from '@/components/ui/PageLoader';
-import { WP_URL } from '@/lib/wordpress';
-import { acknowledgeContact } from '@/lib/wordpress';
+import { getContactSubmissions, deleteContactSubmission, acknowledgeContact } from '@/lib/wordpress';
+import { customConfirm } from '@/components/ui/ConfirmDialog';
 import styles from './inquiries.module.css';
 
 interface Submission {
@@ -42,23 +42,43 @@ export default function InquiriesPage() {
   const fetchSubmissions = async () => {
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`${WP_URL}/vmsoftsys/v1/contact/submissions`, {
-        headers: {
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-      });
-
-      if (response.ok) {
-        const data = await response.json();
-        setSubmissions(data);
-      } else {
-        showToast('error', 'Failed to load submissions');
-      }
+      const data = await getContactSubmissions(token || undefined);
+      setSubmissions(data);
     } catch (error) {
       console.error('Error fetching submissions:', error);
       showToast('error', 'Error loading submissions');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleDelete = async (id: number) => {
+    if (await customConfirm('Are you sure you want to delete this inquiry? This action cannot be undone.')) {
+      try {
+        const token = localStorage.getItem('token');
+        await deleteContactSubmission(id, token || undefined);
+        showToast('success', 'Inquiry deleted successfully');
+        fetchSubmissions();
+      } catch (e: any) {
+        showToast('error', e.message || 'Failed to delete inquiry');
+      }
+    }
+  };
+
+  const handleBulkDelete = async () => {
+    if (selectedInquiries.length === 0) return;
+    
+    if (await customConfirm(`Are you sure you want to delete ${selectedInquiries.length} selected inquiries?`)) {
+      try {
+        const token = localStorage.getItem('token');
+        await Promise.all(selectedInquiries.map(id => deleteContactSubmission(id, token || undefined)));
+        showToast('success', `${selectedInquiries.length} inquiries deleted`);
+        setSelectedInquiries([]);
+        fetchSubmissions();
+      } catch (e: any) {
+        showToast('error', 'Some inquiries failed to delete');
+        fetchSubmissions();
+      }
     }
   };
 
@@ -168,15 +188,25 @@ export default function InquiriesPage() {
         </div>
         <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
           {selectedInquiries.length > 0 && (
-            <button 
-              className="btn-brand" 
-              style={{ background: '#10b981' }} 
-              onClick={() => handleAcknowledge(selectedInquiries)}
-              disabled={isAcknowledging}
-            >
-              <LuCircleCheck size={20} />
-              {isAcknowledging ? 'Acknowledging...' : `Acknowledge (${selectedInquiries.length})`}
-            </button>
+            <>
+              <button 
+                className="btn-brand" 
+                style={{ background: '#10b981' }} 
+                onClick={() => handleAcknowledge(selectedInquiries)}
+                disabled={isAcknowledging}
+              >
+                <LuCircleCheck size={20} />
+                {isAcknowledging ? 'Acknowledging...' : `Acknowledge (${selectedInquiries.length})`}
+              </button>
+              <button 
+                className="btn-brand" 
+                style={{ background: '#ef4444' }} 
+                onClick={handleBulkDelete}
+              >
+                <LuTrash2 size={20} />
+                Delete Selected
+              </button>
+            </>
           )}
           <button className="btn-brand" onClick={downloadCSV}>
             <LuDownload size={20} />
@@ -319,6 +349,7 @@ export default function InquiriesPage() {
               <th>Message</th>
               <th>Date</th>
               <th>Status</th>
+              <th>Action</th>
             </tr>
           </thead>
           <tbody>
@@ -378,15 +409,26 @@ export default function InquiriesPage() {
                     })}
                   </td>
                   <td>
-                     {submission.is_acknowledged ? (
-                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem', color: '#10b981', background: 'rgba(16, 185, 129, 0.1)', padding: '4px 8px', borderRadius: '12px', fontWeight: 'bold' }}>
-                         <LuCircleCheck size={14} /> Acknowledged
-                       </span>
-                     ) : (
-                       <button onClick={() => handleAcknowledge([submission.id])} style={{ background: 'none', border: 'none', color: '#f6a74b', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.85rem', fontWeight: 'bold' }}>
-                          <LuCircleCheck size={16} /> Mark Seen
-                       </button>
-                     )}
+                     <div style={{ display: 'flex', gap: '0.8rem', alignItems: 'center' }}>
+                      {submission.is_acknowledged ? (
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.8rem', color: '#10b981', background: 'rgba(16, 185, 129, 0.1)', padding: '4px 8px', borderRadius: '12px', fontWeight: 'bold' }}>
+                          <LuCircleCheck size={14} /> Acknowledged
+                        </span>
+                      ) : (
+                        <button onClick={() => handleAcknowledge([submission.id])} style={{ background: 'none', border: 'none', color: '#f6a74b', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.85rem', fontWeight: 'bold' }}>
+                            <LuCircleCheck size={16} /> Mark Seen
+                        </button>
+                      )}
+                     </div>
+                  </td>
+                  <td>
+                    <button 
+                      onClick={() => handleDelete(submission.id)}
+                      style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', padding: '6px' }}
+                      title="Delete Inquiry"
+                    >
+                      <LuTrash2 size={20} />
+                    </button>
                   </td>
                 </tr>
               ))

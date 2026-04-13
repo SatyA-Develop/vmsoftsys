@@ -1,9 +1,11 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { getUsers, getWorksheets } from '@/lib/wordpress';
-import { LuCalendar, LuFileText, LuUser, LuClock, LuCircleCheck, LuSearch, LuChevronDown, LuChevronUp, LuListTodo, LuChartBar } from 'react-icons/lu';
+import { getUsers, getWorksheets, manageWorksheet } from '@/lib/wordpress';
+import { LuCalendar, LuFileText, LuUser, LuClock, LuCircleCheck, LuSearch, LuChevronDown, LuChevronUp, LuListTodo, LuChartBar, LuTrash2 } from 'react-icons/lu';
 import PageLoader from '@/components/ui/PageLoader';
+import { useToast } from '@/components/ui/Toast';
+import { customConfirm } from '@/components/ui/ConfirmDialog';
 import styles from './worksheets.module.css';
 
 export default function AdminWorksheetsPage() {
@@ -14,6 +16,7 @@ export default function AdminWorksheetsPage() {
   const [loadingWorksheets, setLoadingWorksheets] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedWs, setExpandedWs] = useState<Record<string, boolean>>({});
+  const { showToast } = useToast();
 
   useEffect(() => {
     fetchEmployees();
@@ -58,6 +61,24 @@ export default function AdminWorksheetsPage() {
 
   const toggleExpand = (id: string) => {
     setExpandedWs(prev => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const handleDeleteWorksheet = async (e: React.MouseEvent, wsId: string) => {
+    e.stopPropagation();
+    if (!(await customConfirm('Are you sure you want to delete this worksheet?'))) return;
+    
+    try {
+      setLoadingWorksheets(true);
+      const token = localStorage.getItem('token') || undefined;
+      await manageWorksheet('delete', { id: wsId }, token);
+      
+      setWorksheets(prev => prev.filter(ws => ws.id !== wsId));
+      showToast('success', 'Worksheet deleted successfully.');
+    } catch (err) {
+      showToast('error', 'Error deleting worksheet');
+    } finally {
+      setLoadingWorksheets(false);
+    }
   };
 
   const formatDate = (dateStr: string) => {
@@ -184,7 +205,16 @@ export default function AdminWorksheetsPage() {
                       </div>
                       <div className={styles.wsHeaderRight}>
                         <span className={styles.completedBadge}>{completedCount}/{entries.length} done</span>
-                        {isExpanded ? <LuChevronUp size={18} /> : <LuChevronDown size={18} />}
+                        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', zIndex: 10 }}>
+                          <button 
+                            onClick={(e) => handleDeleteWorksheet(e, ws.id)} 
+                            style={{ background: 'none', border:'none', color: '#ef4444', cursor:'pointer', padding: '4px' }}
+                            title="Delete Worksheet"
+                          >
+                            <LuTrash2 size={16} />
+                          </button>
+                          {isExpanded ? <LuChevronUp size={18} /> : <LuChevronDown size={18} />}
+                        </div>
                       </div>
                     </div>
 

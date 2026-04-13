@@ -1,11 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  basePath: "/vmsoftsys",
+  basePath: "",
   trailingSlash: true,
   output: "export",
   images: {
     unoptimized: true,
-    domains: ["localhost", "digitalmarketingbengaluru.co.in"],
+    domains: ["localhost", "vmsoftsys.com"],
     remotePatterns: [
       {
         protocol: "http",
@@ -15,13 +15,13 @@ const nextConfig = {
       },
       {
         protocol: "https",
-        hostname: "digitalmarketingbengaluru.co.in",
+        hostname: "vmsoftsys.com",
         port: "",
         pathname: "/**",
       },
       {
         protocol: "http",
-        hostname: "digitalmarketingbengaluru.co.in",
+        hostname: "vmsoftsys.com",
         port: "",
         pathname: "/**",
       },

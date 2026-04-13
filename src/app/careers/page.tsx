@@ -39,7 +39,7 @@ export default function CareersPage() {
     <>
       <SEO 
         title="Careers"
-        description="Join the team at VM SoftSys - We're looking for passionate individuals to help us build the future of digital marketing."
+        description="Join the team at VM Softsys - We're looking for passionate individuals to help us build the future of digital marketing."
       />
 
       <div className="container">

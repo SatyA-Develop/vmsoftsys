@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { LuPlus, LuSearch, LuFilter, LuMessageSquare, LuEllipsisVertical, LuLayoutGrid, LuList, LuTrash2, LuCircleCheck, LuClock, LuArrowRight, LuCalendar } from 'react-icons/lu';
 import { manageTask, WP_URL, getUsers } from '@/lib/wordpress';
 import { useToast } from '@/components/ui/Toast';
+import { customConfirm } from '@/components/ui/ConfirmDialog';
 import Link from 'next/link';
 import PageLoader from '@/components/ui/PageLoader';
 import { decodeHTML } from '@/lib/dom-utils';
@@ -16,12 +17,30 @@ export default function EmployeeTasks() {
   const [isLoading, setIsLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [newTaskTitle, setNewTaskTitle] = useState('');
+  const [newTaskDescription, setNewTaskDescription] = useState('');
   const [selectedAssignees, setSelectedAssignees] = useState<string[]>([]);
   const [deadline, setDeadline] = useState('');
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  // Filter state
+  const [searchQuery, setSearchQuery] = useState('');
+  const [phaseFilter, setPhaseFilter] = useState('All');
+  const [dateFrom, setDateFrom] = useState('');
+  const [dateTo, setDateTo] = useState('');
+  const [overdueOnly, setOverdueOnly] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
+
+  const PHASES = ['All', 'Requirement Analysis', 'Design & Development', 'Testing', 'Client Review', 'Completed'];
 
   const fetchTasks = async () => {
     setIsLoading(true);
     try {
+      const userStr = localStorage.getItem('user');
+      if (userStr) {
+        const userObj = JSON.parse(userStr);
+        setIsAdmin(userObj.role === 'administrator' || userObj.role === 'hr_management');
+      }
+
       const token = localStorage.getItem('token');
       const res = await fetch(`${WP_URL}/vmsoftsys/v1/user-tasks`, {
         headers: {
@@ -68,6 +87,7 @@ export default function EmployeeTasks() {
       
       await manageTask('create', {
         title: newTaskTitle,
+        description: newTaskDescription,
         status: 'publish',
         task_status: 'Pending',
         phase: 'Requirement Analysis',
@@ -77,6 +97,7 @@ export default function EmployeeTasks() {
       }, token);
       
       setNewTaskTitle('');
+      setNewTaskDescription('');
       setSelectedAssignees([]);
       setDeadline('');
       setIsModalOpen(false);
@@ -96,6 +117,20 @@ export default function EmployeeTasks() {
 
   const removeAssignee = (idToRemove: string) => {
       setSelectedAssignees(selectedAssignees.filter(id => id !== idToRemove));
+  };
+
+  const handleDeleteTask = async (e: React.MouseEvent, taskId: string) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!(await customConfirm('Are you sure you want to delete this task?'))) return;
+    try {
+      const token = localStorage.getItem('token') || undefined;
+      await manageTask('delete', { id: taskId }, token);
+      setTasks(prev => prev.filter(t => t.id !== taskId));
+      showToast('success', 'Task deleted successfully.');
+    } catch (err) {
+      showToast('error', 'Error deleting task.');
+    }
   };
 
   const getAssignedNames = (task: any) => {
@@ -127,6 +162,20 @@ export default function EmployeeTasks() {
       return today > deadlineDate;
   };
 
+  const filteredTasks = tasks.filter(task => {
+    const title = decodeHTML(task.title?.rendered || '').toLowerCase();
+    const phase = task.phase || 'Requirement Analysis';
+    const deadline = task.task_deadline || task.date || '';
+    if (searchQuery && !title.includes(searchQuery.toLowerCase())) return false;
+    if (phaseFilter !== 'All' && phase !== phaseFilter) return false;
+    if (dateFrom && deadline && deadline < dateFrom) return false;
+    if (dateTo && deadline && deadline > dateTo) return false;
+    if (overdueOnly && !isOverdue(task.task_deadline)) return false;
+    return true;
+  });
+
+  const activeFilterCount = [searchQuery, phaseFilter !== 'All' ? phaseFilter : '', dateFrom, dateTo, overdueOnly ? 'o' : ''].filter(Boolean).length;
+
   return (
     <div className={styles.container}>
       <PageLoader isLoading={isLoading} />
@@ -136,15 +185,89 @@ export default function EmployeeTasks() {
           <h1 className={styles.title}>Team <span className="gradient-text">Task Board</span></h1>
           <p className={styles.subtitle}>Collaborate and assign tasks to anyone in the team.</p>
         </div>
-        <button className={styles.addBtn} onClick={() => setIsModalOpen(true)}>
-          <LuPlus size={20} />
-          <span>New Task</span>
-        </button>
+        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+          <button
+            className={styles.addBtn}
+            style={{ background: activeFilterCount > 0 ? 'rgba(99,102,241,0.2)' : undefined, border: activeFilterCount > 0 ? '1px solid rgba(99,102,241,0.5)' : undefined }}
+            onClick={() => setShowFilters(p => !p)}
+          >
+            <LuFilter size={18} />
+            <span>Filter{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}</span>
+          </button>
+          <button className={styles.addBtn} onClick={() => setIsModalOpen(true)}>
+            <LuPlus size={20} />
+            <span>New Task</span>
+          </button>
+        </div>
       </header>
+
+      {showFilters && (
+        <div className={`${styles.filterBar} glass`} style={{ marginBottom: '1.5rem', padding: '1rem 1.25rem', borderRadius: '12px', display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'flex-end' }}>
+          {/* Search */}
+          <div style={{ flex: '1 1 200px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <label style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Search</label>
+            <div style={{ display: 'flex', alignItems: 'center', background: 'rgba(255,255,255,0.06)', borderRadius: '8px', padding: '0 10px', gap: '6px' }}>
+              <LuSearch size={14} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
+              <input
+                type="text"
+                placeholder="Search tasks..."
+                value={searchQuery}
+                onChange={e => setSearchQuery(e.target.value)}
+                style={{ background: 'none', border: 'none', outline: 'none', color: 'var(--text-primary)', padding: '8px 0', width: '100%', fontSize: '0.9rem' }}
+              />
+            </div>
+          </div>
+
+          {/* Phase filter */}
+          <div style={{ flex: '1 1 180px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <label style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Phase</label>
+            <select
+              value={phaseFilter}
+              onChange={e => setPhaseFilter(e.target.value)}
+              style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px', color: 'var(--text-primary)', padding: '8px 10px', fontSize: '0.9rem' }}
+            >
+              {PHASES.map(p => <option key={p} value={p}>{p}</option>)}
+            </select>
+          </div>
+
+          {/* Date From */}
+          <div style={{ flex: '1 1 150px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <label style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Deadline From</label>
+            <input type="date" value={dateFrom} onChange={e => setDateFrom(e.target.value)}
+              style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px', color: 'var(--text-primary)', padding: '8px 10px', fontSize: '0.9rem' }}
+            />
+          </div>
+
+          {/* Date To */}
+          <div style={{ flex: '1 1 150px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <label style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Deadline To</label>
+            <input type="date" value={dateTo} onChange={e => setDateTo(e.target.value)}
+              style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px', color: 'var(--text-primary)', padding: '8px 10px', fontSize: '0.9rem' }}
+            />
+          </div>
+
+          {/* Overdue toggle */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', paddingBottom: '2px' }}>
+            <input type="checkbox" id="overdueOnly" checked={overdueOnly} onChange={e => setOverdueOnly(e.target.checked)}
+              style={{ width: '16px', height: '16px', cursor: 'pointer', accentColor: '#ef4444' }}
+            />
+            <label htmlFor="overdueOnly" style={{ fontSize: '0.87rem', color: '#ef4444', cursor: 'pointer', userSelect: 'none' }}>Overdue only</label>
+          </div>
+
+          {/* Clear Filters */}
+          {activeFilterCount > 0 && (
+            <button onClick={() => { setSearchQuery(''); setPhaseFilter('All'); setDateFrom(''); setDateTo(''); setOverdueOnly(false); }}
+              style={{ background: 'rgba(239,68,68,0.15)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: '8px', color: '#ef4444', padding: '8px 14px', cursor: 'pointer', fontSize: '0.85rem', alignSelf: 'flex-end' }}
+            >
+              Clear All
+            </button>
+          )}
+        </div>
+      )}
 
       {!isLoading && (
         <div className={styles.taskGrid}>
-          {tasks.map((task) => {
+          {filteredTasks.map((task) => {
             const overdue = isOverdue(task.task_deadline) && task.phase !== 'Completed';
             return (
                 <Link 
@@ -175,17 +298,28 @@ export default function EmployeeTasks() {
 
                 <div className={styles.taskCardFooter}>
                     <span className={styles.viewLink}>View Details <LuArrowRight size={16} /></span>
-                    <div className={styles.commentCount}>
-                    <LuMessageSquare size={14} />
-                    <span>{task.progress_comments?.length || 0}</span>
+                    <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                      {isAdmin && (
+                        <button 
+                          onClick={(e) => handleDeleteTask(e, task.id)}
+                          style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', display: 'flex', alignItems: 'center', zIndex: 10 }}
+                          title="Delete Task"
+                        >
+                          <LuTrash2 size={16} />
+                        </button>
+                      )}
+                      <div className={styles.commentCount}>
+                        <LuMessageSquare size={14} />
+                        <span>{task.progress_comments?.length || 0}</span>
+                      </div>
                     </div>
                 </div>
                 </Link>
             );
           })}
-          {tasks.length === 0 && (
+          {filteredTasks.length === 0 && (
             <div className={styles.emptyState}>
-              <p>No tasks found. Create one to get started!</p>
+              <p>{tasks.length === 0 ? 'No tasks found. Create one to get started!' : 'No tasks match your filters.'}</p>
             </div>
           )}
         </div>
@@ -205,6 +339,14 @@ export default function EmployeeTasks() {
                 onChange={(e) => setNewTaskTitle(e.target.value)}
               />
               
+              <textarea 
+                placeholder="Task Description (Optional)" 
+                className={styles.input} 
+                style={{ minHeight: '80px', resize: 'vertical' }}
+                value={newTaskDescription}
+                onChange={(e) => setNewTaskDescription(e.target.value)}
+              />
+
               <div className={styles.inputGroup}>
                 <label className={styles.inputLabel}>Deadline</label>
                 <input 

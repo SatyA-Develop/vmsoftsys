@@ -1,8 +1,10 @@
 import ProjectDetailClient from './ProjectDetailClient';
 import { getProjectsJson, getProjects } from '@/lib/wordpress';
+import { projects as staticProjects } from '@/data/projects';
 
 export async function generateStaticParams() {
-  let allSlugs: { slug: string }[] = [];
+  const staticSlugs = staticProjects.map(p => ({ slug: p.slug }));
+  let allSlugs: { slug: string }[] = [...staticSlugs];
 
   // 1. Fetch JSON-based projects
   try {

@@ -91,7 +91,7 @@ export default function TasksPage() {
 
   return (
     <>
-      <SEO title="Task Management - VM SoftSys" />
+      <SEO title="Task Management - VM Softsys" />
       <div className={styles.container}>
         <div className={styles.header}>
           <div>

@@ -54,7 +54,7 @@ export default function AddEmployeePage() {
               <LuUserPlus size={32} color="white" />
             </div>
             <h1>Add New Employee</h1>
-            <p>Onboard a new team member to VM SoftSys</p>
+            <p>Onboard a new team member to VM Softsys</p>
           </div>
 
           {!success ? (

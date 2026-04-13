@@ -14,35 +14,38 @@ import {
 import { assetUrl } from '@/lib/paths';
 import * as Icons from 'react-icons/lu';
 import { getServiceBySlug as getStaticServiceBySlug } from '@/data/services';
-import { getServiceBySlug as getWPServiceBySlug } from '@/lib/wordpress';
+import { getServiceBySlug as getWPServiceBySlug, getClientLogos } from '@/lib/wordpress';
 import SEO from '@/components/SEO';
 import ProjectForm from '@/components/forms/ProjectForm';
 import { decodeHTML } from '@/lib/dom-utils';
 import styles from './page.module.css';
 
 const DynamicIcon = ({ name, className }: { name: string, className?: string }) => {
-  const IconComponent = (Icons as any)[name];
+  const iconKey = `Lu${name}`;
+  const IconComponent = (Icons as any)[iconKey];
   if (!IconComponent) return null;
   return <IconComponent className={className} />;
 };
 
-// Local decodeHTML removed, using shared utility
-
 export default function ServiceDetailClient({ params }: { params: { slug: string } }) {
   const { slug } = params;
+  const [wpData, setWpData] = useState<any>(null);
   const [wpContent, setWpContent] = useState<string | null>(null);
   const [wpTitle, setWpTitle] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [dynamicClients, setDynamicClients] = useState<any[]>([]);
+  const [selectedLogoIndex, setSelectedLogoIndex] = useState<number | null>(null);
 
   useEffect(() => {
     if (!slug) return;
 
     const fetchData = async () => {
       try {
-        const wpData = await getWPServiceBySlug(slug);
-        if (wpData) {
-          setWpContent(wpData.content?.rendered || null);
-          setWpTitle(wpData.title?.rendered || null);
+        const data = await getWPServiceBySlug(slug);
+        if (data) {
+          setWpData(data);
+          setWpContent(data.content?.rendered || null);
+          setWpTitle(data.title?.rendered || null);
         }
       } catch (err: any) {
         console.error(`No WP service data found for "${slug}":`, err.message);
@@ -50,14 +53,63 @@ export default function ServiceDetailClient({ params }: { params: { slug: string
         setLoading(false);
       }
     };
+    const fetchClients = async () => {
+      try {
+        const clientsData = await getClientLogos();
+        if (clientsData && clientsData.length > 0) {
+          setDynamicClients(clientsData.map((l: any) => ({
+            name: l.title?.rendered || 'Client',
+            logo: l.featured_image_url || l._embedded?.['wp:featuredmedia']?.[0]?.source_url || assetUrl('/logo.png')
+          })));
+        }
+      } catch (err) {
+        console.error('Failed to fetch client logos:', err);
+      }
+    };
+
     fetchData();
+    fetchClients();
   }, [slug]);
+
+  const clients = dynamicClients.length > 0 ? dynamicClients : [
+    { name: 'HCG Mysore', logo: 'http://localhost/vmsoftsys/wp-content/uploads/2026/03/MYSORE.png' },
+    { name: 'HCG Bangalore', logo: 'http://localhost/vmsoftsys/wp-content/uploads/2026/03/BANGALORE.png' },
+    { name: 'HCG Lucknow', logo: 'http://localhost/vmsoftsys/wp-content/uploads/2026/03/LUCKNOW.png' },
+    { name: 'HCG Hyderabad', logo: 'http://localhost/vmsoftsys/wp-content/uploads/2026/03/HYDERABAD.png' },
+    { name: 'HCG Indore', logo: 'http://localhost/vmsoftsys/wp-content/uploads/2026/03/INDORE.png' },
+    { name: 'NU Hospitals', logo: '/assets/client-logo/nu-logo.webp' },
+    { name: 'HCG', logo: '/assets/client-logo/HCG-Logo.webp' },
+    { name: 'CNC', logo: '/assets/client-logo/cnc-logo.webp' },
+    { name: 'Deepasri', logo: '/assets/client-logo/deepasri-logo.webp' },
+    { name: 'Mind', logo: '/assets/client-logo/mind-logo.webp' },
+    { name: 'Peps', logo: '/assets/client-logo/peps-logo.webp' },
+  ];
+
+  const openLightbox = (index: number) => {
+    setSelectedLogoIndex(index);
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeLightbox = () => {
+    setSelectedLogoIndex(null);
+    document.body.style.overflow = 'auto';
+  };
+
+  const nextLogo = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setSelectedLogoIndex((prev) => (prev !== null ? (prev + 1) % clients.length : null));
+  };
+
+  const prevLogo = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setSelectedLogoIndex((prev) => (prev !== null ? (prev - 1 + clients.length) % clients.length : null));
+  };
 
   if (!slug) return null;
 
   const staticService = getStaticServiceBySlug(slug);
 
-  // If no static service found AND WP data still loading — show loader
+  // loading check for the initial fetch
   if (!staticService && loading) {
     return (
       <div className={styles.container} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '60vh' }}>
@@ -66,8 +118,8 @@ export default function ServiceDetailClient({ params }: { params: { slug: string
     );
   }
 
-  // If no static service AND no WP data either — genuine 404
-  if (!staticService && !wpTitle && !wpContent) {
+  // 404 check
+  if (!staticService && !wpTitle && !wpContent && !loading) {
     return (
       <div className={styles.container} style={{ padding: '10rem 2rem', textAlign: 'center' }}>
         <h2>Service Not Found</h2>
@@ -76,16 +128,28 @@ export default function ServiceDetailClient({ params }: { params: { slug: string
     );
   }
 
-  // Decide if we use dynamic content or static fallback
-  const hasSubstantialWPContent = wpContent && wpContent.replace(/<[^>]*>/g, '').trim().length > 20;
+  const hasWPContent = wpContent && wpContent.trim().length > 0;
+  const wpTextLength = wpContent ? wpContent.replace(/<[^>]*>/g, '').trim().length : 0;
+  
+  // A service is "Dynamic" if it's NOT in our static data files, 
+  // OR if it is in static files but has a large amount of custom WP content.
+  const isActuallyDynamic = !staticService;
+  const hasSubstantialWPContent = wpTextLength > 30;
+  const shouldShowAsDynamicPage = hasSubstantialWPContent; // Use the full scraped page look only for substantial content
 
   const sanitizeContent = (content: string) => {
+    if (!content) return '';
     return content
+      .replace(/\u00AD/g, '')
+      .replace(/\u00A0/g, ' ')
       .replace(/&nbsp;/gi, ' ')
-      .replace(/\u00A0/g, ' ')     // literal non-breaking space
-      .replace(/\u00AD/g, '')      // soft hyphen
-      .replace(/&#160;/g, ' ')     // decoded non-breaking space
-      .replace(/[\u200B\u200C\u200D\uFEFF]/g, '') // zero-width characters
+      .replace(/&#160;/g, ' ')
+      .replace(/&#xA0;/gi, ' ')
+      .replace(/&shy;/gi, '')
+      .replace(/&#173;/g, '')
+      .replace(/&#xAD;/gi, '')
+      .replace(/[\u200B\u200C\u200D\uFEFF]/g, '')
+      .replace(/(\w)-\s+(\w)/g, '$1$2')
       .replace(/\[contact-form-7.*?\]/g, '')
       .replace(/<form\b[^>]*>[\s\S]*?<\/form>/gi, '')
       .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
@@ -122,18 +186,23 @@ export default function ServiceDetailClient({ params }: { params: { slug: string
   const service = {
     ...staticService,
     title: wpTitle ? decodeHTML(wpTitle) : (staticService?.title || 'Our Service'),
-    fullDesc: hasSubstantialWPContent 
+    // If it's a new service, ALWAYS use WP content. If it's a static one, only override if WP content is meaningful.
+    fullDesc: (isActuallyDynamic && hasWPContent) || hasSubstantialWPContent 
       ? sanitizeContent(wpContent!) 
       : (staticService?.fullDesc || staticService?.desc || ''),
-    excerpt: staticService?.shortDesc || (hasSubstantialWPContent 
+    excerpt: staticService?.shortDesc || (hasWPContent 
       ? wpContent!.replace(/<[^>]*>?/gm, '').substring(0, 180).trim() + '...' 
       : staticService?.desc || ''),
-    icon: staticService?.icon || 'Code',
+    icon: (wpData?.acf?.icon && wpData.acf.icon !== "" && wpData.acf.icon !== "Settings") 
+      ? wpData.acf.icon 
+      : (staticService?.icon || wpData?.acf?.icon || 'Settings'),
     image: staticService?.image || '/images/service-placeholder.jpg',
-    features: staticService?.features || [],
+    features: (wpData?.acf?.features && wpData.acf.features.length > 0 && wpData.acf.features[0] !== "") 
+      ? wpData.acf.features 
+      : (staticService?.features || []),
     technologies: staticService?.technologies || [],
     faqs: staticService?.faqs || [],
-    isDynamic: !!hasSubstantialWPContent
+    isDynamic: shouldShowAsDynamicPage
   };
 
   return (
@@ -144,7 +213,6 @@ export default function ServiceDetailClient({ params }: { params: { slug: string
       />
 
       <div className={styles.container}>
-        {/* Breadcrumb Sticky Bar */}
         <div className={styles.breadcrumbWrapper}>
           <div className={styles.breadcrumbs}>
             <Link href="/" prefetch={false}>Home</Link>
@@ -155,7 +223,6 @@ export default function ServiceDetailClient({ params }: { params: { slug: string
           </div>
         </div>
 
-        {/* Hero Section */}
         <section className={styles.hero}>
           <div className={styles.heroGrid}>
             <div className={styles.heroContent}>
@@ -195,16 +262,13 @@ export default function ServiceDetailClient({ params }: { params: { slug: string
           </div>
         </section>
 
-        {/* Excerpt Section */}
         <section className={styles.excerptSection}>
           <div className={styles.excerptContainer}>
              <p>{service.excerpt}</p>
           </div>
         </section>
 
-        {/* Main Content Layout */}
         <div className={styles.mainLayout}>
-          {/* Main Article Area */}
           <main className={styles.contentArea}>
             {service.image && (
               <div className={styles.featuredImageWrapper}>
@@ -224,9 +288,8 @@ export default function ServiceDetailClient({ params }: { params: { slug: string
             ) : (
               <div className={styles.staticContent}>
                 <h2>Overview</h2>
-                <div className={styles.fullDesc}>{service.fullDesc}</div>
+                <div className={styles.fullDesc} dangerouslySetInnerHTML={{ __html: service.fullDesc }}></div>
                 <h2>Our Strategy</h2>
-
                 <p style={{fontSize: '1.2rem', lineHeight: '1.8', color: 'var(--text-secondary)'}}>
                   At VM Softsys, our approach to {service.title} is built on a foundation of data and creativity. 
                   We don't just provide a service; we partner with you to understand your business DNA. 
@@ -237,7 +300,6 @@ export default function ServiceDetailClient({ params }: { params: { slug: string
             )}
           </main>
 
-          {/* Sidebar */}
           <aside className={styles.sidebar}>
             <div className={styles.sidebarForm}>
               <ProjectForm 
@@ -251,7 +313,7 @@ export default function ServiceDetailClient({ params }: { params: { slug: string
               <div className={styles.sidebarWidget}>
                 <h3>What We Deliver</h3>
                 <div className={styles.featureList}>
-                  {service.features.map((f, i) => (
+                  {service.features.map((f: any, i: number) => (
                     <div key={i} className={styles.featureItem}>
                       <LuCircleCheck size={18} />
                       <span>{f}</span>
@@ -265,7 +327,7 @@ export default function ServiceDetailClient({ params }: { params: { slug: string
               <div className={styles.sidebarWidget}>
                 <h3>Technologies</h3>
                 <div className={styles.techList}>
-                  {service.technologies.map((t, i) => (
+                  {service.technologies.map((t: any, i: number) => (
                     <span key={i} className={styles.techTag}>{t}</span>
                   ))}
                 </div>
@@ -274,43 +336,50 @@ export default function ServiceDetailClient({ params }: { params: { slug: string
           </aside>
         </div>
 
-        {/* Logos Section - Common for all services */}
         <section className={styles.logosSection}>
            <div className={styles.logosContainer}>
              <div className="text-center mb-5">
-               <h3 style={{ color: 'var(--primary-blue)', fontSize: '2rem', fontWeight: 800, textAlign: 'center', marginBottom: '2rem' }}>
+               <h3 style={{ color: 'var(--primary-blue)', fontSize: '2.5rem', fontWeight: 800, textAlign: 'center', marginBottom: '3rem' }}>
                  We Drive Brand Growth with {service.title}
                </h3>
              </div>
              
-             <div className="mb-4">
-               <img src={assetUrl("/assets/Apollo-logos.png")} className="img-fluid w-100" alt="Apollo Hospitals" />
+             <div className={styles.clientGrid}>
+               {clients.map((c, i) => (
+                 <div 
+                   key={i} 
+                   className={styles.clientCard}
+                   onClick={() => openLightbox(i)}
+                 >
+                   <img src={assetUrl(c.logo)} alt={c.name} className={styles.clientImage} />
+                 </div>
+               ))}
              </div>
 
-             <div className="mb-5">
-               <img src={assetUrl("/assets/clients-logo.png")} className="img-fluid w-100" alt="Other clients" />
-             </div>
+             {/* Lightbox Carousel */}
+             {selectedLogoIndex !== null && (
+               <div className={styles.lightbox} onClick={closeLightbox}>
+                 <button className={styles.closeBtn} onClick={closeLightbox}>&times;</button>
+                 <button className={styles.navBtnPrev} onClick={prevLogo}>&#10094;</button>
+                 
+                 <div className={styles.lightboxContent} onClick={(e) => e.stopPropagation()}>
+                   <img 
+                     src={assetUrl(clients[selectedLogoIndex].logo)} 
+                     alt={clients[selectedLogoIndex].name} 
+                     className={styles.lightboxImage}
+                   />
+                   <p className={styles.lightboxTitle}>{clients[selectedLogoIndex].name}</p>
+                 </div>
 
-             <div className={styles.clientLogosGrid}>
-                {[
-                  { name: 'Dhee', src: '/assets/dhee-logo-client.png' },
-                  { name: 'Inlingua', src: '/assets/inlingua-client.png' },
-                  { name: 'SV Foods', src: '/assets/svbhavana-client-logo.png' },
-                  { name: 'Trustwell', src: '/assets/trustwell-hospitals-logo-client.png' },
-                  { name: 'Vega Express', src: '/assets/vegaexpress-logo-client.png' }
-                ].map((c, i) => (
-                  <div key={i}>
-                    <img src={assetUrl(c.src)} alt={c.name} style={{ maxWidth: '160px', height: 'auto', display: 'block' }} />
-                  </div>
-                ))}
-             </div>
+                 <button className={styles.navBtnNext} onClick={nextLogo}>&#10095;</button>
+               </div>
+             )}
            </div>
         </section>
 
-        {/* Industries We Serve Section - Common for all services */}
         <section className={styles.industriesSection}>
            <div className={styles.centeredHeader}>
-             <h2 className={styles.sectionTitle}>Industries We Serve with Our {service.title} Solutions</h2>
+             <h2 className={styles.sectionTitle}>Industries We Serve With Our {service.title} Solutions</h2>
              <p>Tailored solutions for every business landscape.</p>
            </div>
            
@@ -321,7 +390,6 @@ export default function ServiceDetailClient({ params }: { params: { slug: string
                { name: 'Education', image: '/assets/education.png' },
                { name: 'Technology', image: '/assets/technology.png' }
              ].map((ind, i) => {
-               // Simplify title for the label (e.g., "PPC Services Bangalore" -> "PPC")
                const shortServiceName = service.title
                  .replace(/Services/gi, '')
                  .replace(/Bangalore/gi, '')
@@ -342,7 +410,6 @@ export default function ServiceDetailClient({ params }: { params: { slug: string
            </div>
         </section>
 
-        {/* Full Width Contact Form Section */}
         <section className={styles.fullWidthForm}>
            <div className={styles.formWrapper}>
               <ProjectForm 
@@ -357,7 +424,7 @@ export default function ServiceDetailClient({ params }: { params: { slug: string
             <div className={styles.faqSection}>
                <h2 className={styles.sectionTitle}>Common Questions</h2>
                <div className={styles.faqGrid}>
-                  {service.faqs.map((faq, i) => (
+                  {service.faqs.map((faq: any, i: number) => (
                     <div key={i} className={styles.faqItem}>
                        <h4>{faq.question}</h4>
                        <p>{faq.answer}</p>
@@ -368,7 +435,6 @@ export default function ServiceDetailClient({ params }: { params: { slug: string
           </section>
         )}
 
-        {/* Back Navigation */}
         <div className={styles.backContainer}>
           <Link href="/services" className={styles.backLink} prefetch={false}>
              <LuArrowLeft size={24} />

@@ -111,15 +111,15 @@ export default function RegisterPage() {
   return (
     <>
       <SEO 
-        title="Register - VM SoftSys"
-        description="Register for an account at VM SoftSys. Requires face verification and admin approval."
+        title="Register - VM Softsys"
+        description="Register for an account at VM Softsys. Requires face verification and admin approval."
       />
 
       <div className={styles.container}>
         <div className={styles.loginCard}>
           <div className={styles.header}>
             <Link href="/">
-              <Image src={assetUrl("/logo.png")} alt="VM SoftSys" width={180} height={50} className={styles.logo} />
+              <Image src={assetUrl("/logo.png")} alt="VM Softsys" width={180} height={50} className={styles.logo} />
             </Link>
             <h1>{step === 3 ? 'Request Received' : 'Create Account'}</h1>
             <p>

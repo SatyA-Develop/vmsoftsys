@@ -1,9 +1,66 @@
 'use client';
 
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { LuHouse, LuArrowLeft } from 'react-icons/lu';
+import { usePathname } from 'next/navigation';
+import { LuHouse, LuArrowLeft, LuLoader } from 'react-icons/lu';
+
+// Dynamic Resolvers
+import ProjectDetailClient from './projects/[slug]/ProjectDetailClient';
+import BlogDetailClient from './blog/[slug]/BlogDetailClient';
+import ServiceDetailClient from './services/[slug]/ServiceDetailClient';
 
 export default function NotFound() {
+  const pathname = usePathname();
+  const [resolving, setResolving] = useState(true);
+  const [resolvedType, setResolvedType] = useState<'project' | 'blog' | 'service' | 'none'>('none');
+  const [slug, setSlug] = useState('');
+
+  useEffect(() => {
+    // Determine if this is a path that COULD be dynamic
+    // Paths are like /projects/my-slug/ or /vmsoftsys/projects/my-slug/
+    const parts = pathname.split('/').filter(p => p !== '' && p !== 'vmsoftsys');
+    
+    if (parts.length >= 2) {
+      const folder = parts[0];
+      const s = parts[1];
+      
+      if (folder === 'projects') {
+        setResolvedType('project');
+        setSlug(s);
+      } else if (folder === 'blog') {
+        setResolvedType('blog');
+        setSlug(s);
+      } else if (folder === 'services') {
+        setResolvedType('service');
+        setSlug(s);
+      } else {
+        setResolving(false);
+      }
+    } else {
+      setResolving(false);
+    }
+    
+    // Safety timeout to prevent infinite loading if resolver component hangs
+    const timer = setTimeout(() => setResolving(false), 3000);
+    return () => clearTimeout(timer);
+  }, [pathname]);
+
+  // If we found a potential slug, we render the corresponding client component 
+  // embedded inside the 404 page. The components themselves handle the "Not Found" 
+  // state if WordPress also doesn't have the data.
+  if (resolving || resolvedType !== 'none') {
+    if (resolvedType === 'project') return <ProjectDetailClient slug={slug} />;
+    if (resolvedType === 'blog') return <BlogDetailClient params={{ slug }} />;
+    if (resolvedType === 'service') return <ServiceDetailClient params={{ slug }} />;
+    
+    return (
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0a0a0a' }}>
+        <LuLoader size={48} className="animate-spin" style={{ color: '#1478B4' }} />
+      </div>
+    );
+  }
+
   return (
     <div style={{
       minHeight: '100vh',

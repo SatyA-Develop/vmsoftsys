@@ -284,7 +284,7 @@ export default function ApplyPage() {
     <>
       <SEO 
         title="Apply for Job"
-        description="Join our team of experts at VM SoftSys"
+        description="Join our team of experts at VM Softsys"
       />
       <div className="container">
         <Suspense fallback={<div className={styles.loadingState}><LuLoader className="animate-spin" size={48} /></div>}>

@@ -53,7 +53,7 @@ export default function LiveChat() {
     setMessages([]);
     setStep(0);
     setFormData({ name: '', email: '', phone: '', message: '' });
-    addBotMessage('Hi there! 👋 Welcome to VMSoftsys.');
+    addBotMessage('Hi there! 👋 Welcome to VM Softsys.');
     setTimeout(() => {
       addBotMessage('How can our team help you today?');
     }, 1200);

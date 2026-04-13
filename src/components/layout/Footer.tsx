@@ -14,7 +14,7 @@ export default function Footer() {
             <Link href="/" className={styles.logoLink} prefetch={false}>
               <Image
                 src={assetUrl("/images/VMS_logo.png")}
-                alt="VM SoftSys Logo"
+                alt="VM Softsys Logo"
                 width={180}
                 height={50}
                 className={styles.logoImage}
@@ -75,7 +75,7 @@ export default function Footer() {
         </div>
 
         <div className={styles.bottom}>
-          <p>© {new Date().getFullYear()} VM SoftSys. All Rights Reserved.</p>
+          <p>© {new Date().getFullYear()} VM Softsys. All Rights Reserved.</p>
           <div className={styles.legal}>
             <Link href="/privacy" prefetch={false}>Privacy Policy</Link>
             <Link href="/terms" prefetch={false}>Terms of Service</Link>

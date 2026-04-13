@@ -134,6 +134,11 @@ export default function DashboardOverview() {
 
         const onLeave = data.some((leave: any) => {
           if (leave.status !== 'approved') return false;
+          
+          // Check if this leave belongs to the current user
+          const leaveUserId = leave.employee_id || leave.user_id || leave.author;
+          if (leaveUserId && String(leaveUserId) !== String(user?.id)) return false;
+          
           const start = new Date(leave.start_date);
           const end = new Date(leave.end_date);
           start.setHours(0, 0, 0, 0);
@@ -237,7 +242,7 @@ export default function DashboardOverview() {
     } catch (err) {
       console.error('Attendance check fail:', err);
     } finally {
-      setTimeout(() => setLoading(false), 1000);
+      setTimeout(() => setLoading(false), 200);
     }
   };
 

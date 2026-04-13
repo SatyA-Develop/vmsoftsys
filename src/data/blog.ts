@@ -20,7 +20,7 @@ export const blogPosts: BlogPost[] = [
       "To gain more attention, every single industry is taking the assistance of digital marketing to get ahead in the race. Healthcare industry is no exception.",
     content:
       "We all know how the healthcare industry is getting competitive with every passing day. To gain more attention, every single industry is taking the assistance of digital marketing to get ahead in the race...",
-    author: "VM SoftSys",
+    author: "VM Softsys",
     date: "Feb 15, 2026",
     category: "Healthcare",
     readTime: "4 min read",
@@ -34,7 +34,7 @@ export const blogPosts: BlogPost[] = [
       "The demand for digital agencies is getting higher with every passing day. Explore the top practices to stay relevant.",
     content:
       "We all know how the demand for digital agencies is getting higher with every passing day. Today, businesses are competing online literally on every channel available online...",
-    author: "VM SoftSys",
+    author: "VM Softsys",
     date: "Feb 12, 2026",
     category: "Digital Marketing",
     readTime: "6 min read",
@@ -48,7 +48,7 @@ export const blogPosts: BlogPost[] = [
       "Why your business needs to be on the first page of Google to attract more traffic and generate quality leads.",
     content:
       "SEO is the backbone of digital visibility. In this article, we discuss why being ranked on the first page of Google is crucial for your business growth...",
-    author: "VM SoftSys",
+    author: "VM Softsys",
     date: "Feb 10, 2026",
     category: "SEO",
     readTime: "5 min read",

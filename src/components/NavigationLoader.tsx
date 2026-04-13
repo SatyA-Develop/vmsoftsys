@@ -20,7 +20,7 @@ export default function NavigationLoader() {
     // End loader after a small delay to ensure rendering is done
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 400); // 400ms is a good "premium" feel transition
+    }, 150); // 150ms is enough for a quick visual cue
 
     return () => clearTimeout(timer);
   }, [pathname, searchParams]);

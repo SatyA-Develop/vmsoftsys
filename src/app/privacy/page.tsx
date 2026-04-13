@@ -12,7 +12,7 @@ export default function PrivacyPage() {
           
           <section className={styles.section}>
             <h2>1. Introduction</h2>
-            <p>Welcome to VM SoftSys. We respect your privacy and are committed to protecting your personal data. This privacy policy will inform you how we look after your personal data when you visit our website.</p>
+            <p>Welcome to VM Softsys. We respect your privacy and are committed to protecting your personal data. This privacy policy will inform you how we look after your personal data when you visit our website.</p>
           </section>
 
           <section className={styles.section}>

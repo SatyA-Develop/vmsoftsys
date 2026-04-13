@@ -1,6 +1,6 @@
 export const WP_URL =
   process.env.NEXT_PUBLIC_WORDPRESS_URL ||
-  "https://digitalmarketingbengaluru.co.in/vmsoftsys/backend/wp-json";
+  "http://localhost/backend/wp-json";
 
 /**
  * Robust fetch with built-in retry logic for build-time reliability
@@ -575,8 +575,14 @@ export async function manageTask(
   let body: string | undefined;
 
   if (action === "delete") {
-    const taskId = taskData.id;
-    url = `${WP_URL}/vmsoftsys/v1/tasks/delete/${taskId}`;
+    const taskId = String(taskData.id);
+    // Worksheet IDs use the format ws_{userId}_... — route to the correct endpoint
+    const isWorksheet = taskId.startsWith("ws_") || taskData.post_type === "worksheet";
+    if (isWorksheet) {
+      url = `${WP_URL}/vmsoftsys/v1/worksheets/delete/${taskId}`;
+    } else {
+      url = `${WP_URL}/vmsoftsys/v1/tasks/delete/${taskId}`;
+    }
     method = "DELETE";
     body = undefined;
   } else {
@@ -630,17 +636,19 @@ export async function getUserProfile(id: number | string, token?: string) {
 export async function manageUser(
   action: "create" | "update" | "delete",
   userData: any,
-  token?: string,
+  token?: string
 ) {
   let url = `${WP_URL}/wp/v2/users${userData.id ? `/${userData.id}` : ""}`;
-  let method =
-    action === "create" ? "POST" : action === "delete" ? "DELETE" : "POST";
+  let method = action === "create" ? "POST" : action === "delete" ? "DELETE" : "POST";
 
   // Use custom endpoints for create/update to handle roles and custom logic reliably
   if (action === "create") {
     url = `${WP_URL}/vmsoftsys/v1/employees/add`;
   } else if (action === "update") {
     url = `${WP_URL}/vmsoftsys/v1/users/update-profile`;
+  } else if (action === "delete") {
+    const reassignId = userData.reassign || 1;
+    url += `?force=true&reassign=${reassignId}`;
   }
 
   const res = await fetch(url, {
@@ -1093,11 +1101,12 @@ export async function manageTeamMember(
 // Client Logo Management
 export async function getClientLogos(token?: string) {
   const res = await fetch(
-    `${WP_URL}/wp/v2/client_logo?per_page=100&_embed&orderby=menu_order&order=asc`,
+    `${WP_URL}/wp/v2/client?per_page=100&_embed&orderby=date&order=desc`,
     {
       headers: {
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
+      cache: "no-store",
     },
   );
   if (!res.ok) return [];
@@ -1109,7 +1118,7 @@ export async function manageClientLogo(
   data: any,
   token?: string,
 ) {
-  const url = `${WP_URL}/wp/v2/client_logo${data.id ? `/${data.id}` : ""}`;
+  const url = `${WP_URL}/wp/v2/client${data.id ? `/${data.id}` : ""}`;
   const res = await fetch(url, {
     method: action === "delete" ? "DELETE" : "POST",
     headers: {
@@ -1462,6 +1471,73 @@ export async function getContactSubmissions(token?: string) {
     },
   });
   if (!res.ok) return [];
+  return res.json();
+}
+
+export async function deleteContactSubmission(id: number, token?: string) {
+  const res = await fetch(`${WP_URL}/vmsoftsys/v1/contact/delete/${id}`, {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+  });
+  if (!res.ok) {
+    const error = await res.json();
+    throw new Error(error.message || "Failed to delete submission");
+  }
+  return res.json();
+}
+
+/**
+ * KYC (Know Your Customer)
+ */
+export async function getMyKYC(token?: string) {
+  const res = await fetch(`${WP_URL}/vmsoftsys/v1/kyc/my-details`, {
+    headers: {
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+  });
+  if (!res.ok) return null;
+  return res.json();
+}
+
+export async function updateKYC(formData: FormData, token?: string) {
+  const res = await fetch(`${WP_URL}/vmsoftsys/v1/kyc/update`, {
+    method: "POST",
+    headers: {
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: formData,
+  });
+  if (!res.ok) {
+    const error = await res.json();
+    throw new Error(error.message || "Failed to update KYC");
+  }
+  return res.json();
+}
+
+export async function getAdminKYCList(token?: string) {
+  const res = await fetch(`${WP_URL}/vmsoftsys/v1/admin/kyc-list`, {
+    headers: {
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+  });
+  if (!res.ok) return [];
+  return res.json();
+}
+
+export async function toggleExEmployee(id: number, status: boolean, token?: string) {
+  const res = await fetch(`${WP_URL}/vmsoftsys/v1/admin/employees/toggle-ex/${id}?status=${status ? 1 : 0}`, {
+    method: "POST",
+    headers: {
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+  });
+  if (!res.ok) {
+    const error = await res.json();
+    throw new Error(error.message || "Failed to toggle employee status");
+  }
   return res.json();
 }
 

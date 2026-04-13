@@ -1,13 +1,12 @@
-# Optimized .htaccess for Next.js Subdirectory Deployment (/vmsoftsys)
-Options +FollowSymLinks -Indexes
+# Optimized .htaccess for Next.js Root Domain Deployment
+Options +FollowSymLinks -Indexes -MultiViews
 DirectoryIndex index.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  # Set the base to the subdirectory
-  RewriteBase /vmsoftsys/
+  RewriteBase /
 
-  # 1. Protect WordPress Backend (if it exists under /vmsoftsys/backend)
+  # 1. Protect WordPress Backend (/backend)
   RewriteRule ^backend($|/) - [L]
 
   # 2. Redirect to index.html if a directory is requested
@@ -19,14 +18,22 @@ DirectoryIndex index.html
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
 
-  # 4. Clean URLs: if request is /about and /about.html exists, serve it
+  # 4. Handle Next.js trailingSlash: true folders
+  # If /about/ is requested, serve /about/index.html if it exists
+  RewriteCond %{REQUEST_URI} ^/(.+)/$
+  RewriteCond %{DOCUMENT_ROOT}/%1/index.html -f
+  RewriteRule ^ %1/index.html [L]
+
+  # 5. Clean URLs: if request is /about and /about.html exists, serve it
   RewriteCond %{REQUEST_FILENAME}.html -f
   RewriteRule ^(.*)$ $1.html [L]
 
-  # 5. SPA Fallback: Send all other requests to index.html
-  RewriteCond %{REQUEST_URI} !^/vmsoftsys/index\.html [NC]
+  # 6. SPA Fallback: Send all other requests to index.html
+  RewriteCond %{REQUEST_URI} !^/index\.html [NC]
+  RewriteCond %{REQUEST_URI} !^/404\.html [NC]
   RewriteRule . index.html [QSA,L]
 </IfModule>
 
 # Custom Error Documents
-ErrorDocument 404 /vmsoftsys/404.html
+ErrorDocument 404 /404.html
+ErrorDocument 500 /404.html

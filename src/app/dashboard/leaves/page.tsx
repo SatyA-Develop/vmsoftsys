@@ -3,10 +3,12 @@ import { useState, useEffect } from 'react';
 import { LuCalendar, LuFileText, LuCircleCheck, LuCircleX, LuClock, LuPlus } from 'react-icons/lu';
 import { applyLeave, getLeaves } from '@/lib/wordpress';
 import { useToast } from '@/components/ui/Toast';
+import { useUser } from '@/context/UserContext';
 import styles from './leaves.module.css';
 
 interface Leave {
   id: number;
+  employee_id?: number; // Added to interface
   start_date: string;
   end_date: string;
   reason: string;
@@ -19,6 +21,7 @@ interface Leave {
 
 export default function LeaveManagement() {
   const { showToast } = useToast();
+  const { user } = useUser();
   const [leaves, setLeaves] = useState<Leave[]>([]);
   const [loading, setLoading] = useState(true);
   
@@ -32,7 +35,16 @@ export default function LeaveManagement() {
   const fetchLeaves = async () => {
     try {
       const token = localStorage.getItem('token') || undefined;
-      const data = await getLeaves(token);
+      let data = await getLeaves(token);
+      
+      if (Array.isArray(data) && user) {
+        // Filter to only show current user's leaves
+        data = data.filter((leave: any) => {
+          const leaveUserId = leave.employee_id || leave.user_id || leave.author;
+          return !leaveUserId || String(leaveUserId) === String(user.id);
+        });
+      }
+      
       setLeaves(data);
     } catch (e) {
       console.error(e);
