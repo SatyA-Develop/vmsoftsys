@@ -3,6 +3,34 @@ export const WP_URL =
   "http://localhost/backend/wp-json";
 
 /**
+ * Automatically fixes localhost URLs in API responses to prevent Private Network Access prompts
+ */
+function fixLocalUrls(data: any): any {
+  if (!data) return data;
+
+  const localPattern = /http:\/\/localhost\/vmsoftsys/g;
+  const prodUrl = "https://vmsoftsys.com";
+
+  if (typeof data === "string") {
+    return data.replace(localPattern, prodUrl);
+  }
+
+  if (Array.isArray(data)) {
+    return data.map(fixLocalUrls);
+  }
+
+  if (typeof data === "object") {
+    const fixed: any = {};
+    for (const key in data) {
+      fixed[key] = fixLocalUrls(data[key]);
+    }
+    return fixed;
+  }
+
+  return data;
+}
+
+/**
  * Robust fetch with built-in retry logic for build-time reliability
  */
 async function fetchWithRetry(
@@ -52,7 +80,8 @@ export async function getPosts(token?: string) {
   }
 
   if (!res.ok) return [];
-  return res.json();
+  const data = await res.json();
+  return fixLocalUrls(data);
 }
 
 export async function getDashboardPosts(token?: string) {
@@ -64,7 +93,8 @@ export async function getDashboardPosts(token?: string) {
   const contentType = res.headers.get("content-type");
   if (!contentType || !contentType.includes("application/json")) return [];
   if (!res.ok) return [];
-  return res.json();
+  const data = await res.json();
+  return fixLocalUrls(data);
 }
 
 export async function getPostBySlug(slug: string) {
@@ -75,7 +105,7 @@ export async function getPostBySlug(slug: string) {
     },
   );
   const posts = await res.json();
-  return posts[0];
+  return fixLocalUrls(posts[0]);
 }
 
 export async function getServices(token?: string) {
@@ -86,7 +116,8 @@ export async function getServices(token?: string) {
     cache: "no-store",
   });
   if (!res.ok) return [];
-  return res.json();
+  const data = await res.json();
+  return fixLocalUrls(data);
 }
 
 export async function getServiceBySlug(slug: string) {
@@ -97,7 +128,16 @@ export async function getServiceBySlug(slug: string) {
     },
   );
   const services = await res.json();
-  return services[0];
+  return fixLocalUrls(services[0]);
+}
+
+export async function getServiceBySlugForStatic(slug: string) {
+  const res = await fetch(`${WP_URL}/wp/v2/service?slug=${slug}&_embed`, {
+    cache: "force-cache",
+  });
+  if (!res.ok) return null;
+  const services = await res.json();
+  return fixLocalUrls(services[0]);
 }
 
 export async function getProjectBySlug(slug: string) {
@@ -108,7 +148,7 @@ export async function getProjectBySlug(slug: string) {
     },
   );
   const projects = await res.json();
-  return projects[0];
+  return fixLocalUrls(projects[0]);
 }
 
 export async function getTeamMembers() {
@@ -180,7 +220,8 @@ export async function getProjects(token?: string) {
       return [];
     }
 
-    return res.json();
+    const data = await res.json();
+    return fixLocalUrls(data);
   } catch (error) {
     console.error("[getProjects] Fetch error:", error);
     return [];

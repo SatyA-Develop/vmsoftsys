@@ -18,6 +18,7 @@ import { getServiceBySlug as getWPServiceBySlug, getClientLogos } from '@/lib/wo
 import SEO from '@/components/SEO';
 import ProjectForm from '@/components/forms/ProjectForm';
 import { decodeHTML } from '@/lib/dom-utils';
+import { getServiceSeo, stripSchemaBlocks, type ResolvedServiceSeo } from '@/lib/service-seo';
 import styles from './page.module.css';
 
 const DynamicIcon = ({ name, className }: { name: string, className?: string }) => {
@@ -27,12 +28,20 @@ const DynamicIcon = ({ name, className }: { name: string, className?: string }) 
   return <IconComponent className={className} />;
 };
 
-export default function ServiceDetailClient({ params }: { params: { slug: string } }) {
+export default function ServiceDetailClient({
+  params,
+  initialService = null,
+  initialSeo,
+}: {
+  params: { slug: string };
+  initialService?: any;
+  initialSeo?: ResolvedServiceSeo;
+}) {
   const { slug } = params;
-  const [wpData, setWpData] = useState<any>(null);
-  const [wpContent, setWpContent] = useState<string | null>(null);
-  const [wpTitle, setWpTitle] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [wpData, setWpData] = useState<any>(initialService);
+  const [wpContent, setWpContent] = useState<string | null>(initialService?.content?.rendered || null);
+  const [wpTitle, setWpTitle] = useState<string | null>(initialService?.title?.rendered || null);
+  const [loading, setLoading] = useState(!initialService);
   const [dynamicClients, setDynamicClients] = useState<any[]>([]);
   const [selectedLogoIndex, setSelectedLogoIndex] = useState<number | null>(null);
 
@@ -67,16 +76,18 @@ export default function ServiceDetailClient({ params }: { params: { slug: string
       }
     };
 
-    fetchData();
+    if (!initialService) {
+      fetchData();
+    }
     fetchClients();
-  }, [slug]);
+  }, [slug, initialService]);
 
   const clients = dynamicClients.length > 0 ? dynamicClients : [
-    { name: 'HCG Mysore', logo: 'http://localhost/vmsoftsys/wp-content/uploads/2026/03/MYSORE.png' },
-    { name: 'HCG Bangalore', logo: 'http://localhost/vmsoftsys/wp-content/uploads/2026/03/BANGALORE.png' },
-    { name: 'HCG Lucknow', logo: 'http://localhost/vmsoftsys/wp-content/uploads/2026/03/LUCKNOW.png' },
-    { name: 'HCG Hyderabad', logo: 'http://localhost/vmsoftsys/wp-content/uploads/2026/03/HYDERABAD.png' },
-    { name: 'HCG Indore', logo: 'http://localhost/vmsoftsys/wp-content/uploads/2026/03/INDORE.png' },
+    { name: 'HCG Mysore', logo: 'https://vmsoftsys.com/wp-content/uploads/2026/03/MYSORE.png' },
+    { name: 'HCG Bangalore', logo: 'https://vmsoftsys.com/wp-content/uploads/2026/03/BANGALORE.png' },
+    { name: 'HCG Lucknow', logo: 'https://vmsoftsys.com/wp-content/uploads/2026/03/LUCKNOW.png' },
+    { name: 'HCG Hyderabad', logo: 'https://vmsoftsys.com/wp-content/uploads/2026/03/HYDERABAD.png' },
+    { name: 'HCG Indore', logo: 'https://vmsoftsys.com/wp-content/uploads/2026/03/INDORE.png' },
     { name: 'NU Hospitals', logo: '/assets/client-logo/nu-logo.webp' },
     { name: 'HCG', logo: '/assets/client-logo/HCG-Logo.webp' },
     { name: 'CNC', logo: '/assets/client-logo/cnc-logo.webp' },
@@ -128,8 +139,9 @@ export default function ServiceDetailClient({ params }: { params: { slug: string
     );
   }
 
-  const hasWPContent = wpContent && wpContent.trim().length > 0;
-  const wpTextLength = wpContent ? wpContent.replace(/<[^>]*>/g, '').trim().length : 0;
+  const contentWithoutSchema = stripSchemaBlocks(wpContent || '');
+  const hasWPContent = contentWithoutSchema && contentWithoutSchema.trim().length > 0;
+  const wpTextLength = contentWithoutSchema ? contentWithoutSchema.replace(/<[^>]*>/g, '').trim().length : 0;
   
   // A service is "Dynamic" if it's NOT in our static data files, 
   // OR if it is in static files but has a large amount of custom WP content.
@@ -139,7 +151,7 @@ export default function ServiceDetailClient({ params }: { params: { slug: string
 
   const sanitizeContent = (content: string) => {
     if (!content) return '';
-    return content
+    return stripSchemaBlocks(content)
       .replace(/\u00AD/g, '')
       .replace(/\u00A0/g, ' ')
       .replace(/&nbsp;/gi, ' ')
@@ -185,13 +197,13 @@ export default function ServiceDetailClient({ params }: { params: { slug: string
 
   const service = {
     ...staticService,
-    title: wpTitle ? decodeHTML(wpTitle) : (staticService?.title || 'Our Service'),
+    title: initialSeo?.h1 || (wpTitle ? decodeHTML(wpTitle) : (staticService?.title || 'Our Service')),
     // If it's a new service, ALWAYS use WP content. If it's a static one, only override if WP content is meaningful.
     fullDesc: (isActuallyDynamic && hasWPContent) || hasSubstantialWPContent 
-      ? sanitizeContent(wpContent!) 
+      ? sanitizeContent(contentWithoutSchema) 
       : (staticService?.fullDesc || staticService?.desc || ''),
     excerpt: staticService?.shortDesc || (hasWPContent 
-      ? wpContent!.replace(/<[^>]*>?/gm, '').substring(0, 180).trim() + '...' 
+      ? contentWithoutSchema.replace(/<[^>]*>?/gm, '').substring(0, 180).trim() + '...' 
       : staticService?.desc || ''),
     icon: (wpData?.acf?.icon && wpData.acf.icon !== "" && wpData.acf.icon !== "Settings") 
       ? wpData.acf.icon 
@@ -204,12 +216,14 @@ export default function ServiceDetailClient({ params }: { params: { slug: string
     faqs: staticService?.faqs || [],
     isDynamic: shouldShowAsDynamicPage
   };
+  const currentSeo = initialSeo || getServiceSeo(slug, wpData, staticService);
 
   return (
     <>
       <SEO 
-        title={`${service.title} - VM Softsys`}
-        description={service.excerpt}
+        title={currentSeo.title || `${service.title} - VM Softsys`}
+        description={currentSeo.description || service.excerpt}
+        canonical={`https://vmsoftsys.com/services/${slug}/`}
       />
 
       <div className={styles.container}>
