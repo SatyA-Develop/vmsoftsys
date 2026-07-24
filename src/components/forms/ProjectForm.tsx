@@ -78,7 +78,8 @@ export default function ProjectForm({
         showToast('success', 'Your message has been sent successfully!');
         setFormData({ name: '', phone: '', email: '', subject: defaultService, message: '' });
       } else {
-        showToast('error', 'Failed to send message. Please try again.');
+        const error = await response.json().catch(() => null);
+        showToast('error', error?.message || 'Failed to send message. Please try again.');
       }
     } catch (error) {
       showToast('error', 'An error occurred. Please try again.');
@@ -157,9 +158,10 @@ export default function ProjectForm({
         <div className={styles.formGroup}>
           <textarea 
             name="message"
-            placeholder="Your Message" 
+            placeholder="Your Message *" 
             rows={3} 
             className={styles.formTextarea}
+            required
             value={formData.message}
             onChange={handleChange}
           ></textarea>
